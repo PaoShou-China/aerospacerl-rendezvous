@@ -1,0 +1,1154 @@
+{
+  "classical": {
+    "cwh_two_impulse": {
+      "nominal": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.4509,
+        "std_fuel_all_kg": 0.1959,
+        "mean_fuel_succ_kg": 1.4509,
+        "mean_steps_succ": 515.4,
+        "mean_term_r_succ_m": 9.929,
+        "mean_term_v_succ_mps": 0.141,
+        "shield_intervention_pct": 0.0
+      },
+      "standard_dr": {
+        "episodes": 512,
+        "success_rate_pct": 96.48,
+        "koz_fail_pct": 3.52,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.4497,
+        "std_fuel_all_kg": 0.2335,
+        "mean_fuel_succ_kg": 1.4385,
+        "mean_steps_succ": 513.6,
+        "mean_term_r_succ_m": 9.789,
+        "mean_term_v_succ_mps": 0.1767,
+        "shield_intervention_pct": 0.0
+      },
+      "nonlinear_j2": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.4403,
+        "std_fuel_all_kg": 0.197,
+        "mean_fuel_succ_kg": 1.4403,
+        "mean_steps_succ": 509.4,
+        "mean_term_r_succ_m": 9.926,
+        "mean_term_v_succ_mps": 0.1447,
+        "shield_intervention_pct": 0.0
+      },
+      "thruster_fault": {
+        "episodes": 512,
+        "success_rate_pct": 71.68,
+        "koz_fail_pct": 11.13,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.2,
+        "timeout_pct": 16.99,
+        "mean_fuel_all_kg": 1.6879,
+        "std_fuel_all_kg": 0.3161,
+        "mean_fuel_succ_kg": 1.653,
+        "mean_steps_succ": 639.1,
+        "mean_term_r_succ_m": 9.347,
+        "mean_term_v_succ_mps": 0.3127,
+        "shield_intervention_pct": 0.0
+      },
+      "nav_noise": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.4793,
+        "std_fuel_all_kg": 0.1954,
+        "mean_fuel_succ_kg": 1.4793,
+        "mean_steps_succ": 517.6,
+        "mean_term_r_succ_m": 9.928,
+        "mean_term_v_succ_mps": 0.1515,
+        "shield_intervention_pct": 0.0
+      },
+      "compound_ood": {
+        "episodes": 512,
+        "success_rate_pct": 64.84,
+        "koz_fail_pct": 18.16,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 16.99,
+        "mean_fuel_all_kg": 1.7764,
+        "std_fuel_all_kg": 0.4147,
+        "mean_fuel_succ_kg": 1.6578,
+        "mean_steps_succ": 623.6,
+        "mean_term_r_succ_m": 9.396,
+        "mean_term_v_succ_mps": 0.3214,
+        "shield_intervention_pct": 0.0
+      }
+    },
+    "cwh_compensated_pd": {
+      "nominal": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.5553,
+        "std_fuel_all_kg": 0.1931,
+        "mean_fuel_succ_kg": 1.5553,
+        "mean_steps_succ": 774.6,
+        "mean_term_r_succ_m": 9.959,
+        "mean_term_v_succ_mps": 0.0856,
+        "shield_intervention_pct": 0.0
+      },
+      "standard_dr": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.5565,
+        "std_fuel_all_kg": 0.2209,
+        "mean_fuel_succ_kg": 1.5565,
+        "mean_steps_succ": 773.9,
+        "mean_term_r_succ_m": 9.955,
+        "mean_term_v_succ_mps": 0.0886,
+        "shield_intervention_pct": 0.0
+      },
+      "nonlinear_j2": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.5382,
+        "std_fuel_all_kg": 0.1893,
+        "mean_fuel_succ_kg": 1.5382,
+        "mean_steps_succ": 767.8,
+        "mean_term_r_succ_m": 9.958,
+        "mean_term_v_succ_mps": 0.0861,
+        "shield_intervention_pct": 0.0
+      },
+      "thruster_fault": {
+        "episodes": 512,
+        "success_rate_pct": 81.84,
+        "koz_fail_pct": 4.49,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 13.67,
+        "mean_fuel_all_kg": 1.5273,
+        "std_fuel_all_kg": 0.2149,
+        "mean_fuel_succ_kg": 1.5297,
+        "mean_steps_succ": 828.5,
+        "mean_term_r_succ_m": 9.906,
+        "mean_term_v_succ_mps": 0.1232,
+        "shield_intervention_pct": 0.0
+      },
+      "nav_noise": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.5859,
+        "std_fuel_all_kg": 0.1926,
+        "mean_fuel_succ_kg": 1.5859,
+        "mean_steps_succ": 775.2,
+        "mean_term_r_succ_m": 9.958,
+        "mean_term_v_succ_mps": 0.0856,
+        "shield_intervention_pct": 0.0
+      },
+      "compound_ood": {
+        "episodes": 512,
+        "success_rate_pct": 79.1,
+        "koz_fail_pct": 3.52,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 17.38,
+        "mean_fuel_all_kg": 1.5497,
+        "std_fuel_all_kg": 0.2184,
+        "mean_fuel_succ_kg": 1.541,
+        "mean_steps_succ": 819.6,
+        "mean_term_r_succ_m": 9.86,
+        "mean_term_v_succ_mps": 0.1387,
+        "shield_intervention_pct": 0.0
+      }
+    },
+    "glideslope": {
+      "nominal": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.5755,
+        "std_fuel_all_kg": 0.1305,
+        "mean_fuel_succ_kg": 1.5755,
+        "mean_steps_succ": 692.6,
+        "mean_term_r_succ_m": 9.842,
+        "mean_term_v_succ_mps": 0.32,
+        "shield_intervention_pct": 0.0
+      },
+      "standard_dr": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.5778,
+        "std_fuel_all_kg": 0.1766,
+        "mean_fuel_succ_kg": 1.5778,
+        "mean_steps_succ": 689.9,
+        "mean_term_r_succ_m": 9.845,
+        "mean_term_v_succ_mps": 0.3201,
+        "shield_intervention_pct": 0.0
+      },
+      "nonlinear_j2": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.573,
+        "std_fuel_all_kg": 0.1307,
+        "mean_fuel_succ_kg": 1.573,
+        "mean_steps_succ": 687.0,
+        "mean_term_r_succ_m": 9.85,
+        "mean_term_v_succ_mps": 0.32,
+        "shield_intervention_pct": 0.0
+      },
+      "thruster_fault": {
+        "episodes": 512,
+        "success_rate_pct": 86.33,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 13.67,
+        "mean_fuel_all_kg": 1.6581,
+        "std_fuel_all_kg": 0.1841,
+        "mean_fuel_succ_kg": 1.6234,
+        "mean_steps_succ": 724.6,
+        "mean_term_r_succ_m": 9.827,
+        "mean_term_v_succ_mps": 0.3258,
+        "shield_intervention_pct": 0.0
+      },
+      "nav_noise": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 2.5239,
+        "std_fuel_all_kg": 0.1567,
+        "mean_fuel_succ_kg": 2.5239,
+        "mean_steps_succ": 690.6,
+        "mean_term_r_succ_m": 9.841,
+        "mean_term_v_succ_mps": 0.3195,
+        "shield_intervention_pct": 0.0
+      },
+      "compound_ood": {
+        "episodes": 512,
+        "success_rate_pct": 85.55,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 14.45,
+        "mean_fuel_all_kg": 2.4572,
+        "std_fuel_all_kg": 0.3266,
+        "mean_fuel_succ_kg": 2.3735,
+        "mean_steps_succ": 720.0,
+        "mean_term_r_succ_m": 9.839,
+        "mean_term_v_succ_mps": 0.3279,
+        "shield_intervention_pct": 0.0
+      }
+    },
+    "convex_mpc_ref": {
+      "nominal": {
+        "cwh_two_impulse": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.4341,
+          "mean_fuel_succ_kg": 1.4341,
+          "mean_steps_succ": 510.9
+        },
+        "cwh_compensated_pd": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.536,
+          "mean_fuel_succ_kg": 1.536,
+          "mean_steps_succ": 771.1
+        },
+        "glideslope": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.5698,
+          "mean_fuel_succ_kg": 1.5698,
+          "mean_steps_succ": 688.6
+        },
+        "convex_mpc": {
+          "episodes": 20,
+          "success_rate_pct": 35.0,
+          "koz_fail_pct": 20.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 45.0,
+          "mean_fuel_all_kg": 1.7763,
+          "mean_fuel_succ_kg": 1.874,
+          "mean_steps_succ": 810.9
+        }
+      },
+      "standard_dr": {
+        "cwh_two_impulse": {
+          "episodes": 512,
+          "success_rate_pct": 97.66,
+          "koz_fail_pct": 2.34,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.4297,
+          "mean_fuel_succ_kg": 1.4248,
+          "mean_steps_succ": 509.0
+        },
+        "cwh_compensated_pd": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.5342,
+          "mean_fuel_succ_kg": 1.5342,
+          "mean_steps_succ": 769.5
+        },
+        "glideslope": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.5697,
+          "mean_fuel_succ_kg": 1.5697,
+          "mean_steps_succ": 685.3
+        },
+        "convex_mpc": {
+          "episodes": 20,
+          "success_rate_pct": 30.0,
+          "koz_fail_pct": 20.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 50.0,
+          "mean_fuel_all_kg": 1.8341,
+          "mean_fuel_succ_kg": 1.9203,
+          "mean_steps_succ": 866.8
+        }
+      },
+      "nonlinear_j2": {
+        "cwh_two_impulse": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.4504,
+          "mean_fuel_succ_kg": 1.4504,
+          "mean_steps_succ": 512.3
+        },
+        "cwh_compensated_pd": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.5567,
+          "mean_fuel_succ_kg": 1.5567,
+          "mean_steps_succ": 770.8
+        },
+        "glideslope": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.5763,
+          "mean_fuel_succ_kg": 1.5763,
+          "mean_steps_succ": 690.8
+        },
+        "convex_mpc": {
+          "episodes": 20,
+          "success_rate_pct": 35.0,
+          "koz_fail_pct": 25.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 40.0,
+          "mean_fuel_all_kg": 1.9585,
+          "mean_fuel_succ_kg": 1.9766,
+          "mean_steps_succ": 792.9
+        }
+      },
+      "thruster_fault": {
+        "cwh_two_impulse": {
+          "episodes": 512,
+          "success_rate_pct": 70.12,
+          "koz_fail_pct": 14.26,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.2,
+          "timeout_pct": 15.43,
+          "mean_fuel_all_kg": 1.675,
+          "mean_fuel_succ_kg": 1.6377,
+          "mean_steps_succ": 642.0
+        },
+        "cwh_compensated_pd": {
+          "episodes": 512,
+          "success_rate_pct": 80.86,
+          "koz_fail_pct": 4.1,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 15.04,
+          "mean_fuel_all_kg": 1.5088,
+          "mean_fuel_succ_kg": 1.505,
+          "mean_steps_succ": 827.7
+        },
+        "glideslope": {
+          "episodes": 512,
+          "success_rate_pct": 89.06,
+          "koz_fail_pct": 0.2,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 10.74,
+          "mean_fuel_all_kg": 1.6518,
+          "mean_fuel_succ_kg": 1.6241,
+          "mean_steps_succ": 727.1
+        },
+        "convex_mpc": {
+          "episodes": 20,
+          "success_rate_pct": 15.0,
+          "koz_fail_pct": 25.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 60.0,
+          "mean_fuel_all_kg": 1.8308,
+          "mean_fuel_succ_kg": 2.0402,
+          "mean_steps_succ": 816.0
+        }
+      },
+      "nav_noise": {
+        "cwh_two_impulse": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.4624,
+          "mean_fuel_succ_kg": 1.4624,
+          "mean_steps_succ": 513.0
+        },
+        "cwh_compensated_pd": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 1.5664,
+          "mean_fuel_succ_kg": 1.5664,
+          "mean_steps_succ": 771.7
+        },
+        "glideslope": {
+          "episodes": 512,
+          "success_rate_pct": 100.0,
+          "koz_fail_pct": 0.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 0.0,
+          "mean_fuel_all_kg": 2.5106,
+          "mean_fuel_succ_kg": 2.5106,
+          "mean_steps_succ": 686.6
+        },
+        "convex_mpc": {
+          "episodes": 20,
+          "success_rate_pct": 45.0,
+          "koz_fail_pct": 15.0,
+          "oob_fail_pct": 0.0,
+          "fuel_fail_pct": 0.0,
+          "hull_fail_pct": 0.0,
+          "timeout_pct": 40.0,
+          "mean_fuel_all_kg": 2.1254,
+          "mean_fuel_succ_kg": 2.1471,
+          "mean_steps_succ": 847.3
+        }
+      }
+    }
+  },
+  "learned": {
+    "pas_rl": {
+      "seeds": [
+        7,
+        13,
+        21,
+        42,
+        101
+      ],
+      "nominal": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.982,
+        "fuel_std": 0.003,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.212
+      },
+      "standard_dr": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.984,
+        "fuel_std": 0.003,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.212
+      },
+      "nonlinear_j2": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.976,
+        "fuel_std": 0.003,
+        "term_r_mean": 9.9,
+        "term_v_mean": 0.216
+      },
+      "thruster_fault": {
+        "sr_mean": 99.72,
+        "sr_std": 0.09,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.28,
+        "fuel_mean": 0.953,
+        "fuel_std": 0.002,
+        "term_r_mean": 9.9,
+        "term_v_mean": 0.206
+      },
+      "nav_noise": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 1.23,
+        "fuel_std": 0.007,
+        "term_r_mean": 9.92,
+        "term_v_mean": 0.207
+      },
+      "compound_ood": {
+        "sr_mean": 99.18,
+        "sr_std": 0.15,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.74,
+        "fuel_mean": 1.334,
+        "fuel_std": 0.003,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.196
+      }
+    },
+    "pas_no_rl": {
+      "nominal": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.0124,
+        "std_fuel_all_kg": 0.1485,
+        "mean_fuel_succ_kg": 1.0124,
+        "mean_steps_succ": 860.1,
+        "mean_term_r_succ_m": 9.921,
+        "mean_term_v_succ_mps": 0.1942,
+        "shield_intervention_pct": 0.0
+      },
+      "standard_dr": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.015,
+        "std_fuel_all_kg": 0.167,
+        "mean_fuel_succ_kg": 1.015,
+        "mean_steps_succ": 860.5,
+        "mean_term_r_succ_m": 9.918,
+        "mean_term_v_succ_mps": 0.1937,
+        "shield_intervention_pct": 0.0
+      },
+      "nonlinear_j2": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.0048,
+        "std_fuel_all_kg": 0.144,
+        "mean_fuel_succ_kg": 1.0048,
+        "mean_steps_succ": 852.6,
+        "mean_term_r_succ_m": 9.914,
+        "mean_term_v_succ_mps": 0.1979,
+        "shield_intervention_pct": 0.0
+      },
+      "thruster_fault": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 0.9722,
+        "std_fuel_all_kg": 0.1875,
+        "mean_fuel_succ_kg": 0.9722,
+        "mean_steps_succ": 884.4,
+        "mean_term_r_succ_m": 9.908,
+        "mean_term_v_succ_mps": 0.1943,
+        "shield_intervention_pct": 0.07
+      },
+      "nav_noise": {
+        "episodes": 512,
+        "success_rate_pct": 100.0,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.0,
+        "mean_fuel_all_kg": 1.2532,
+        "std_fuel_all_kg": 0.2134,
+        "mean_fuel_succ_kg": 1.2532,
+        "mean_steps_succ": 861.8,
+        "mean_term_r_succ_m": 9.921,
+        "mean_term_v_succ_mps": 0.1915,
+        "shield_intervention_pct": 0.0
+      },
+      "compound_ood": {
+        "episodes": 512,
+        "success_rate_pct": 99.8,
+        "koz_fail_pct": 0.0,
+        "oob_fail_pct": 0.0,
+        "fuel_fail_pct": 0.0,
+        "hull_fail_pct": 0.0,
+        "timeout_pct": 0.2,
+        "mean_fuel_all_kg": 1.3457,
+        "std_fuel_all_kg": 0.3505,
+        "mean_fuel_succ_kg": 1.3446,
+        "mean_steps_succ": 879.2,
+        "mean_term_r_succ_m": 9.915,
+        "mean_term_v_succ_mps": 0.1855,
+        "shield_intervention_pct": 0.347
+      }
+    },
+    "no_adapt": {
+      "seeds": [
+        7,
+        13,
+        21,
+        42,
+        101
+      ],
+      "nominal": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.98,
+        "fuel_std": 0.004,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.212
+      },
+      "standard_dr": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.982,
+        "fuel_std": 0.004,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.213
+      },
+      "nonlinear_j2": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.975,
+        "fuel_std": 0.004,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.216
+      },
+      "thruster_fault": {
+        "sr_mean": 95.12,
+        "sr_std": 0.37,
+        "koz_mean": 0.35,
+        "koz_std": 0.08,
+        "to_mean": 4.53,
+        "fuel_mean": 0.948,
+        "fuel_std": 0.002,
+        "term_r_mean": 9.87,
+        "term_v_mean": 0.248
+      },
+      "nav_noise": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 1.243,
+        "fuel_std": 0.004,
+        "term_r_mean": 9.92,
+        "term_v_mean": 0.203
+      },
+      "compound_ood": {
+        "sr_mean": 95.7,
+        "sr_std": 0.17,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 4.1,
+        "fuel_mean": 1.352,
+        "fuel_std": 0.003,
+        "term_r_mean": 9.84,
+        "term_v_mean": 0.236
+      }
+    },
+    "no_shield": {
+      "seeds": [
+        7,
+        13,
+        21,
+        42,
+        101
+      ],
+      "nominal": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.981,
+        "fuel_std": 0.002,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.213
+      },
+      "standard_dr": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.983,
+        "fuel_std": 0.002,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.213
+      },
+      "nonlinear_j2": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 0.975,
+        "fuel_std": 0.002,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.217
+      },
+      "thruster_fault": {
+        "sr_mean": 98.98,
+        "sr_std": 0.08,
+        "koz_mean": 0.82,
+        "koz_std": 0.15,
+        "to_mean": 0.2,
+        "fuel_mean": 0.952,
+        "fuel_std": 0.002,
+        "term_r_mean": 9.91,
+        "term_v_mean": 0.205
+      },
+      "nav_noise": {
+        "sr_mean": 100.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 0.0,
+        "fuel_mean": 1.228,
+        "fuel_std": 0.006,
+        "term_r_mean": 9.92,
+        "term_v_mean": 0.207
+      },
+      "compound_ood": {
+        "sr_mean": 99.02,
+        "sr_std": 0.21,
+        "koz_mean": 0.2,
+        "koz_std": 0.12,
+        "to_mean": 0.78,
+        "fuel_mean": 1.333,
+        "fuel_std": 0.004,
+        "term_r_mean": 9.9,
+        "term_v_mean": 0.196
+      }
+    },
+    "no_prior": {
+      "seeds": [
+        7,
+        13,
+        21
+      ],
+      "nominal": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 100.0,
+        "fuel_mean": 1.614,
+        "fuel_std": 0.055,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "standard_dr": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 100.0,
+        "fuel_mean": 1.612,
+        "fuel_std": 0.054,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "nonlinear_j2": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 100.0,
+        "fuel_mean": 1.62,
+        "fuel_std": 0.065,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "thruster_fault": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 99.09,
+        "fuel_mean": 1.359,
+        "fuel_std": 0.048,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "nav_noise": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 100.0,
+        "fuel_mean": 1.615,
+        "fuel_std": 0.049,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "compound_ood": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 99.09,
+        "fuel_mean": 1.345,
+        "fuel_std": 0.048,
+        "term_r_mean": null,
+        "term_v_mean": null
+      }
+    },
+    "ppo_scratch": {
+      "seeds": [
+        7,
+        13,
+        21
+      ],
+      "nominal": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 100.0,
+        "fuel_mean": 1.697,
+        "fuel_std": 0.038,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "standard_dr": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.07,
+        "koz_std": 0.09,
+        "to_mean": 99.93,
+        "fuel_mean": 1.695,
+        "fuel_std": 0.038,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "nonlinear_j2": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 100.0,
+        "fuel_mean": 1.705,
+        "fuel_std": 0.044,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "thruster_fault": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.07,
+        "koz_std": 0.09,
+        "to_mean": 99.54,
+        "fuel_mean": 1.429,
+        "fuel_std": 0.029,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "nav_noise": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.0,
+        "koz_std": 0.0,
+        "to_mean": 100.0,
+        "fuel_mean": 1.697,
+        "fuel_std": 0.038,
+        "term_r_mean": null,
+        "term_v_mean": null
+      },
+      "compound_ood": {
+        "sr_mean": 0.0,
+        "sr_std": 0.0,
+        "koz_mean": 0.13,
+        "koz_std": 0.09,
+        "to_mean": 99.48,
+        "fuel_mean": 1.412,
+        "fuel_std": 0.033,
+        "term_r_mean": null,
+        "term_v_mean": null
+      }
+    }
+  },
+  "latency_ms": {
+    "pas_rl_numpy_onboard": {
+      "mean_ms": 0.0846,
+      "p95_ms": 0.1026,
+      "n_steps": 1000
+    },
+    "cwh_two_impulse": {
+      "mean_ms": 0.9555,
+      "p95_ms": 1.0751,
+      "n_steps": 1000
+    },
+    "cwh_compensated_pd": {
+      "mean_ms": 0.114,
+      "p95_ms": 0.1253,
+      "n_steps": 1000
+    },
+    "glideslope": {
+      "mean_ms": 0.1876,
+      "p95_ms": 0.2043,
+      "n_steps": 1000
+    },
+    "convex_mpc_local": {
+      "mean_ms": 5.283,
+      "p95_ms": 6.042,
+      "n_steps": 22557
+    }
+  },
+  "wilcoxon_fuel": {
+    "standard_dr": {
+      "cwh_two_impulse": {
+        "pas_mean_kg": 0.9862,
+        "base_mean_kg": 1.4497,
+        "reduction_pct": 31.98,
+        "p_value": 6.942546424620457e-86
+      },
+      "cwh_compensated_pd": {
+        "pas_mean_kg": 0.9862,
+        "base_mean_kg": 1.5565,
+        "reduction_pct": 36.64,
+        "p_value": 6.942546424620457e-86
+      },
+      "glideslope": {
+        "pas_mean_kg": 0.9862,
+        "base_mean_kg": 1.5778,
+        "reduction_pct": 37.5,
+        "p_value": 6.942546424620457e-86
+      },
+      "pas_no_rl": {
+        "pas_mean_kg": 0.9862,
+        "base_mean_kg": 1.015,
+        "reduction_pct": 2.84,
+        "p_value": 1.0034730583807026e-73
+      }
+    },
+    "thruster_fault": {
+      "cwh_two_impulse": {
+        "pas_mean_kg": 0.9522,
+        "base_mean_kg": 1.6879,
+        "reduction_pct": 43.59,
+        "p_value": 8.625746972840438e-86
+      },
+      "cwh_compensated_pd": {
+        "pas_mean_kg": 0.9522,
+        "base_mean_kg": 1.5273,
+        "reduction_pct": 37.66,
+        "p_value": 7.149264009621973e-86
+      },
+      "glideslope": {
+        "pas_mean_kg": 0.9522,
+        "base_mean_kg": 1.6581,
+        "reduction_pct": 42.57,
+        "p_value": 6.98341039056599e-86
+      },
+      "pas_no_rl": {
+        "pas_mean_kg": 0.9522,
+        "base_mean_kg": 0.9722,
+        "reduction_pct": 2.06,
+        "p_value": 1.5197462251787868e-40
+      }
+    },
+    "nav_noise": {
+      "cwh_two_impulse": {
+        "pas_mean_kg": 1.2219,
+        "base_mean_kg": 1.4793,
+        "reduction_pct": 17.4,
+        "p_value": 7.625959841519917e-86
+      },
+      "cwh_compensated_pd": {
+        "pas_mean_kg": 1.2219,
+        "base_mean_kg": 1.5859,
+        "reduction_pct": 22.95,
+        "p_value": 7.107447324537272e-86
+      },
+      "glideslope": {
+        "pas_mean_kg": 1.2219,
+        "base_mean_kg": 2.5239,
+        "reduction_pct": 51.59,
+        "p_value": 6.942546424620457e-86
+      },
+      "pas_no_rl": {
+        "pas_mean_kg": 1.2219,
+        "base_mean_kg": 1.2532,
+        "reduction_pct": 2.5,
+        "p_value": 1.2585490180586526e-58
+      }
+    },
+    "compound_ood": {
+      "cwh_two_impulse": {
+        "pas_mean_kg": 1.3314,
+        "base_mean_kg": 1.7764,
+        "reduction_pct": 25.05,
+        "p_value": 2.7559136898987184e-62
+      },
+      "cwh_compensated_pd": {
+        "pas_mean_kg": 1.3314,
+        "base_mean_kg": 1.5497,
+        "reduction_pct": 14.09,
+        "p_value": 1.7350830844204852e-45
+      },
+      "glideslope": {
+        "pas_mean_kg": 1.3314,
+        "base_mean_kg": 2.4572,
+        "reduction_pct": 45.82,
+        "p_value": 1.2626839086937506e-85
+      },
+      "pas_no_rl": {
+        "pas_mean_kg": 1.3314,
+        "base_mean_kg": 1.3457,
+        "reduction_pct": 1.06,
+        "p_value": 1.377668158667484e-19
+      }
+    }
+  }
+}

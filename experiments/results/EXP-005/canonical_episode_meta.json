@@ -1,0 +1,33 @@
+{
+  "true_mass_kg": 535.0,
+  "true_f_max_N": 9.2,
+  "fault_axis": 1,
+  "fault_efficiency": 0.45,
+  "true_a_eff_mps2": [
+    0.0172,
+    0.00774,
+    0.0172
+  ],
+  "outcomes": {
+    "pas_rl": {
+      "outcome": "success",
+      "fuel_kg": 2.2024,
+      "steps": 938
+    },
+    "cwh_two_impulse": {
+      "outcome": "koz",
+      "fuel_kg": 1.5449,
+      "steps": 734
+    },
+    "glideslope": {
+      "outcome": "timeout",
+      "fuel_kg": 2.7418,
+      "steps": 1000
+    },
+    "cwh_compensated_pd": {
+      "outcome": "timeout",
+      "fuel_kg": 1.7953,
+      "steps": 1000
+    }
+  }
+}

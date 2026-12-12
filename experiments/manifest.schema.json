@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TAES Research Run Manifest",
+  "description": "Required metadata for every run stored under experiments/results/<EXP-ID>/<RUN-ID>/manifest.json.",
+  "type": "object",
+  "required": [
+    "project_id",
+    "experiment_id",
+    "run_id",
+    "evidence_type",
+    "status",
+    "start_time",
+    "end_time",
+    "protocol_version",
+    "benchmark_repo",
+    "benchmark_commit",
+    "research_commit",
+    "config_path",
+    "config_sha256",
+    "algorithm",
+    "method_variant",
+    "training_seeds",
+    "evaluation_seeds",
+    "hardware",
+    "software",
+    "artifacts"
+  ],
+  "properties": {
+    "project_id": { "type": "string", "minLength": 1 },
+    "experiment_id": { "type": "string", "pattern": "^EXP-[0-9]{3,}$" },
+    "run_id": { "type": "string", "pattern": "^RUN-[0-9]{3,}$" },
+    "evidence_type": {
+      "type": "string",
+      "enum": ["Pilot", "Development", "Validation", "Test"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["Planned", "Running", "Completed", "Failed", "Aborted"]
+    },
+    "failure_reason": { "type": ["string", "null"] },
+    "start_time": { "type": "string", "format": "date-time" },
+    "end_time": { "type": ["string", "null"], "format": "date-time" },
+    "protocol_version": { "type": "string", "minLength": 1 },
+    "benchmark_repo": { "type": "string", "format": "uri" },
+    "benchmark_commit": { "type": "string", "minLength": 7 },
+    "research_commit": { "type": "string", "minLength": 7 },
+    "config_path": { "type": "string", "minLength": 1 },
+    "config_sha256": { "type": "string", "minLength": 8 },
+    "algorithm": { "type": "string", "minLength": 1 },
+    "method_variant": { "type": "string", "minLength": 1 },
+    "hyperparameters": { "type": "object" },
+    "training_seeds": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "minItems": 1
+    },
+    "evaluation_seeds": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "minItems": 1
+    },
+    "hardware": {
+      "type": "object",
+      "required": ["cpu", "gpu", "ram_gb"],
+      "properties": {
+        "cpu": { "type": "string" },
+        "gpu": { "type": "string" },
+        "ram_gb": { "type": "number" }
+      }
+    },
+    "software": {
+      "type": "object",
+      "required": ["os", "python", "framework"],
+      "properties": {
+        "os": { "type": "string" },
+        "python": { "type": "string" },
+        "framework": { "type": "string" }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "training_transitions": { "type": "integer", "minimum": 0 },
+        "wall_clock_seconds": { "type": "number", "minimum": 0 },
+        "peak_memory_mb": { "type": "number", "minimum": 0 }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "checkpoint_path": { "type": ["string", "null"] },
+        "checkpoint_sha256": { "type": ["string", "null"] },
+        "raw_data_path": { "type": ["string", "null"] },
+        "metrics_path": { "type": ["string", "null"] },
+        "log_path": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

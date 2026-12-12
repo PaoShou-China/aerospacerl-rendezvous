@@ -1,0 +1,33 @@
+# Example experiment configuration template.
+# Copy and rename per method variant / experiment (e.g., exp001_proposed.yaml).
+# Record the exact file path and SHA-256 hash in experiments/results/<EXP-ID>/<RUN-ID>/manifest.json.
+
+project_id: "PROJ-001"
+experiment_id: "EXP-001"
+protocol_version: "0.1"
+evidence_type: "Pilot"  # Pilot | Development | Validation | Test
+
+benchmark:
+  repo: "https://github.com/PaoShou-China/aerospace-rl-benchmark"
+  commit: "TBD"
+  task: "rocket"  # e.g., quadx | fixedwing | quadplane | rocket | missile | satellite | transfer | docking | rendezvous
+
+method:
+  name: "proposed"
+  variant: "full"
+  enable_proposed_mechanism: true
+  hyperparameters:
+    learning_rate: 3.0e-4
+    batch_size: 256
+    discount_gamma: 0.99
+
+training:
+  total_timesteps: 1000000
+  seeds: [0, 1, 2, 3, 4]
+  checkpoint_selection: "best_validation"  # must not use held-out test data
+
+evaluation:
+  deterministic: true
+  num_episodes: 100
+  eval_seeds: [1000, 1001, 1002, 1003, 1004]
+  disturbance_level: "nominal"

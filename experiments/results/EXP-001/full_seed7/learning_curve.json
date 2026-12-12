@@ -1,0 +1,106 @@
+[
+  {
+    "update": 1,
+    "env_steps": 65536,
+    "train_success_pct": 0.0,
+    "mean_u_norm": 0.9496,
+    "mean_rew_step": -0.1058,
+    "wall_s": 1.8
+  },
+  {
+    "update": 10,
+    "env_steps": 655360,
+    "train_success_pct": 100.0,
+    "mean_u_norm": 0.9227,
+    "mean_rew_step": 0.6901,
+    "wall_s": 19.2
+  },
+  {
+    "update": 20,
+    "env_steps": 1310720,
+    "train_success_pct": 99.64,
+    "mean_u_norm": 0.8911,
+    "mean_rew_step": 0.5649,
+    "wall_s": 44.7
+  },
+  {
+    "update": 30,
+    "env_steps": 1966080,
+    "train_success_pct": 99.61,
+    "mean_u_norm": 0.8558,
+    "mean_rew_step": 0.4024,
+    "wall_s": 69.2
+  },
+  {
+    "update": 40,
+    "env_steps": 2621440,
+    "train_success_pct": 99.6,
+    "mean_u_norm": 0.8161,
+    "mean_rew_step": 0.3295,
+    "wall_s": 95.6
+  },
+  {
+    "update": 50,
+    "env_steps": 3276800,
+    "train_success_pct": 99.6,
+    "mean_u_norm": 0.7989,
+    "mean_rew_step": 0.2863,
+    "wall_s": 123.0
+  },
+  {
+    "update": 60,
+    "env_steps": 3932160,
+    "train_success_pct": 98.32,
+    "mean_u_norm": 0.7794,
+    "mean_rew_step": 0.2307,
+    "wall_s": 149.7
+  },
+  {
+    "update": 70,
+    "env_steps": 4587520,
+    "train_success_pct": 97.73,
+    "mean_u_norm": 0.7614,
+    "mean_rew_step": 0.2385,
+    "wall_s": 176.4
+  },
+  {
+    "update": 80,
+    "env_steps": 5242880,
+    "train_success_pct": 97.81,
+    "mean_u_norm": 0.7539,
+    "mean_rew_step": 0.2014,
+    "wall_s": 203.0
+  },
+  {
+    "update": 90,
+    "env_steps": 5898240,
+    "train_success_pct": 97.15,
+    "mean_u_norm": 0.7509,
+    "mean_rew_step": 0.19,
+    "wall_s": 230.3
+  },
+  {
+    "update": 100,
+    "env_steps": 6553600,
+    "train_success_pct": 96.19,
+    "mean_u_norm": 0.7448,
+    "mean_rew_step": 0.163,
+    "wall_s": 244.6
+  },
+  {
+    "update": 110,
+    "env_steps": 7208960,
+    "train_success_pct": 95.32,
+    "mean_u_norm": 0.7335,
+    "mean_rew_step": 0.1643,
+    "wall_s": 256.3
+  },
+  {
+    "update": 120,
+    "env_steps": 7864320,
+    "train_success_pct": 94.21,
+    "mean_u_norm": 0.7312,
+    "mean_rew_step": 0.1681,
+    "wall_s": 268.0
+  }
+]

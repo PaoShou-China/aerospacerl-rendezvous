@@ -1,0 +1,22 @@
+{
+  "pas_rl_numpy_onboard": {
+    "mean_ms": 0.0846,
+    "p95_ms": 0.1026,
+    "n_steps": 1000
+  },
+  "cwh_two_impulse": {
+    "mean_ms": 0.9555,
+    "p95_ms": 1.0751,
+    "n_steps": 1000
+  },
+  "cwh_compensated_pd": {
+    "mean_ms": 0.114,
+    "p95_ms": 0.1253,
+    "n_steps": 1000
+  },
+  "glideslope": {
+    "mean_ms": 0.1876,
+    "p95_ms": 0.2043,
+    "n_steps": 1000
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "cwh_two_impulse": {
+    "success_rate_pct": 66.8,
+    "koz_fail_pct": 16.6,
+    "oob_fail_pct": 0.0,
+    "fuel_fail_pct": 0.0,
+    "timeout_pct": 16.6,
+    "mean_fuel_all_kg": 1.7637
+  },
+  "cwh_compensated_pd": {
+    "success_rate_pct": 79.88,
+    "koz_fail_pct": 3.52,
+    "oob_fail_pct": 0.0,
+    "fuel_fail_pct": 0.0,
+    "timeout_pct": 16.6,
+    "mean_fuel_all_kg": 1.5556
+  },
+  "glideslope": {
+    "success_rate_pct": 85.16,
+    "koz_fail_pct": 0.2,
+    "oob_fail_pct": 0.0,
+    "fuel_fail_pct": 0.0,
+    "timeout_pct": 14.65,
+    "mean_fuel_all_kg": 2.4606
+  }
+}

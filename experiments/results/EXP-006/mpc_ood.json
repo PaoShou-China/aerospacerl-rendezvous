@@ -1,0 +1,8 @@
+{
+  "episodes": 20,
+  "success_rate_pct": 25.0,
+  "koz_fail_pct": 20.0,
+  "timeout_pct": 55.0,
+  "mean_fuel_all_kg": 2.6251,
+  "std_fuel_all_kg": 0.5096
+}

@@ -1,0 +1,10 @@
+{
+  "project_id": "AERL-REND-2026",
+  "exp_id": "EXP-002",
+  "run_id": "cwh_two_impulse",
+  "status": "completed",
+  "timestamp_utc": "2026-12-07T09:22:57.861392+00:00",
+  "benchmark_commit": "165388c",
+  "eval_seed": 2026,
+  "eval_episodes_per_regime": 512
+}

@@ -1,0 +1,49 @@
+# ---------- LaTeX build artifacts ----------
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.synctex
+*.synctex(busy)
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
+*.xdv
+*.bbl
+manuscript/build/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Experiment outputs ----------
+experiments/results/**/checkpoint/
+*.ckpt
+*.pth
+*.pt
+
+# ---------- OS and editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.screenshots/
+
+# Public repo: keep manuscript, prompts/docs, and research management local only
+/manuscript/
+/docs/
+/research/
+/PROMPTS.md
