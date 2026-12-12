@@ -1,0 +1,564 @@
+\documentclass[10pt,twocolumn]{IEEEtaes}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{dblfloatfix}
+\graphicspath{{images/figures/}{images/authors/}}
+\hypersetup{hypertexnames=false}
+
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setcounter{dbltopnumber}{2}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+
+\jvol{XX}
+\jnum{XX}
+\jmonth{XXXXX}
+\paper{XXXXXXX}
+\pubyear{2026}
+\doiinfo{TAES.2026.XXXXXXX}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+
+\setcounter{page}{1}
+
+\title{Physics-Adaptive Safe Residual Learning for Autonomous Orbital Rendezvous Under Thruster Faults and Keep-Out Constraints}
+
+\author{Donghe Chen$^{1,3,4}$}
+\author{Yuxuan Gong$^{1,3,4}$}
+\author{Lin Cheng$^{1,3,4}$}
+\author{Shengping Gong$^{1,2}$}
+\author{Di Wu$^{1,4}$}
+\affil{(1) School of Astronautics, Beihang University, Beijing 102206, China. (2) State Key Laboratory of High-Efficiency Reusable Aerospace Transportation Technology, Beihang University, Beijing 102206, China. (3) Beijing Key Laboratory of Reusable Space Vehicle System Design, Beijing 102206, China. (4) Key Laboratory of Spacecraft Design Optimization and Dynamic Simulation Technology, Ministry of Education, Beihang University, Beijing 102206, China.}
+
+\receiveddate{Manuscript received XXXXX 00, 0000; revised XXXXX 00, 0000; accepted XXXXX 00, 0000.\\
+This work was supported in part by the National Natural Science Foundation of China under Grant 12572052 and in part by the Beijing Natural Science Foundation under Grant L251013.}
+
+\corresp{Corresponding author: Lin Cheng (e-mail: chenglin5580@buaa.edu.cn).}
+
+\authoraddress{Authors' addresses: Donghe Chen, Yuxuan Gong, Lin Cheng, Shengping Gong, and Di Wu are with the School of Astronautics, Beihang University, Beijing 102206, China; Shengping Gong is also with the State Key Laboratory of High-Efficiency Reusable Aerospace Transportation Technology, Beihang University, Beijing 102206, China; Donghe Chen, Yuxuan Gong, and Lin Cheng are also with the Beijing Key Laboratory of Reusable Space Vehicle System Design, Beihang University, Beijing 102206, China; Donghe Chen, Yuxuan Gong, and Di Wu are also with the Key Laboratory of Spacecraft Design Optimization and Dynamic Simulation Technology, Ministry of Education, Beihang University, Beijing 102206, China. E-mail: (chenglin5580@buaa.edu.cn). (Corresponding author: Lin Cheng.)}
+
+\supplementary{Paper code and experiment logs: \url{https://github.com/PaoShou-China/aerospacerl-rendezvous}; upstream benchmark: \url{https://github.com/PaoShou-China/aerospace-rl-benchmark}.}
+
+\begin{document}
+
+\markboth{CHEN ET AL.}{Physics-Adaptive Safe Residual Learning for Autonomous Orbital Rendezvous}
+\maketitle
+
+\begin{abstract}
+Autonomous medium-range orbital rendezvous must steer a chaser into a narrow, non-convex hollow capture shell enclosing a keep-out zone (KOZ) using only noisy 6-D local-vertical/local-horizontal (LVLH) states, with propellant and elapsed time unobserved. Classical Clohessy--Wiltshire--Hill (CWH) laws assume nominal thrust authority and lack KOZ barriers, suffering up to 18.2\% collisions under thruster faults; online convex MPC incurs multi-millisecond latency and linearization infeasibility; and scratch reinforcement learning (RL) demands hundreds of millions of samples without safety guarantees. We propose Physics-Adaptive Safe Residual Learning (PAS-RL), combining (i) an integral-window recursive least-squares estimator (RADE) for online per-axis thrust-authority and disturbance identification, (ii) a closed-form bang-coast-bang CWH prior, (iii) a coasting-gated residual actor trained via horizon-matched PPO, and (iv) a solver-free discrete-time braking-distance control barrier function (DT-BCBF) projected via 1-D box bisection. We prove noise-variance suppression, analytical nonsingularity, recursive feasibility, and discrete-time KOZ invariance. Across 512 paired held-out trials over five seeds, PAS-RL achieves 100.0\% success under domain randomization and zero-shot nonlinear $J_2$ transfer, 99.7\% under 30\%--60\% faults, and 99.2\% under compound perturbations (+34.3 percentage points over two-impulse CWH) with 0.0\% KOZ violations, 32.0\%--51.6\% lower propellant ($p < 10^{-18}$), 130$\times$ fewer training steps than scratch PPO, and 0.085~ms/step CPU inference.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Autonomous orbital rendezvous, control barrier functions, fault-tolerant guidance, reinforcement learning, spacecraft proximity operations.
+\end{IEEEkeywords}
+
+\section*{Nomenclature}
+
+{\noindent
+\footnotesize
+\begin{tabular}{@{}l @{\ } c @{\ } l@{}}
+$\mathbf{p}_t, \mathbf{v}_t \in \mathbb{R}^{3}$ & = & LVLH relative position and velocity \\
+$\mathbf{x}_t, \mathbf{o}_t \in \mathbb{R}^{6}$ & = & true state and noisy observation \\
+$\mathbf{u}_t \in [-1,1]^{3}$ & = & normalized three-axis thrust command \\
+$\mathbf{A}_{\mathrm{eff}}, \hat{\mathbf{A}}_{\mathrm{eff},t}$ & = & true and estimated per-axis thrust authority \\
+$\mathbf{d}_t, \hat{\mathbf{d}}_t \in \mathbb{R}^{3}$ & = & unmodeled acceleration and online estimate \\
+$n, \Delta t$ & = & orbital mean motion and discrete control step \\
+$m, F_{\max}, I_{sp}$ & = & chaser mass, per-axis thrust limit, specific impulse \\
+$\boldsymbol{\eta} \in (0,1]^{3}$ & = & per-axis thruster health factor \\
+$r_{\mathrm{koz}}, r_{\mathrm{goal}}, v_{\mathrm{goal}}$ & = & keep-out radius, capture radius, speed tolerance \\
+$h(\mathbf{p}, \mathbf{v}), r_{\mathrm{s}}$ & = & DT-BCBF barrier function and buffered radius \\
+\end{tabular}
+\par}
+
+\normalsize
+\section{Introduction}
+\label{sec:intro}
+
+Autonomous orbital rendezvous underpins on-orbit servicing, debris removal, and resupply in low-Earth orbit (LEO)~\cite{fehse2003automated}. During homing and final approach, a chaser must enter a thin hollow capture shell around a spherical keep-out zone (KOZ) under reaction control system (RCS) saturation, finite propellant, and tight onboard compute, where any KOZ breach is mission-critical.
+
+Flight uncertainties compound this challenge: mass, thrust, and specific impulse disperse from nominal values; partial thruster faults can cut single-axis authority by 30\%--60\% mid-mission; optical/LiDAR sensors inject state noise; and nonlinear two-body plus $J_2$ gravity induces secular drift, while interfaces expose only the 6-D local-vertical/local-horizontal (LVLH) state (hiding propellant and elapsed time).
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{fig1_framework.pdf}
+  \caption{Closed-loop control block diagram of the proposed PAS-RL guidance architecture.}
+  \label{fig:framework}
+\end{figure*}
+
+Existing guidance spans three paradigms with distinct failure modes. Analytical Clohessy--Wiltshire--Hill (CWH) laws~\cite{clohessy1960terminal}—two-impulse zero-effort-miss/zero-effort-velocity (ZEM/ZEV), feedback-linearized PD, and glideslope corridors~\cite{hablani2002guidance}—are lightweight, alongside nonlinear fault-tolerant control~\cite{jiang2016fixed} and analytical trajectory/filtering methods~\cite{fu2026gravity,jiang2026notch}. Yet fixed-authority CWH laws lack KOZ barriers: thrust loss causes two-impulse laws to under-brake into the KOZ, while continuous tracking wastes propellant on orbital drift and sensor noise.
+
+Optimization-based methods—MPC~\cite{dicairano2012model,weiss2015model}, conic programming~\cite{lu2013autonomous}, sequential convex programming (SCP)~\cite{malyuta2022convex,bernardini2024scp,belloni2026scp}, and distributed MPC~\cite{sun2025distributed}—explicitly enforce thrust and linearized KOZ constraints, but incur multi-millisecond solve latency and linearization infeasibility under abrupt faults or horizon switching.
+
+Learning-based guidance provides fast nonlinear feedback~\cite{gaudet2020deep,cheng2024neural,wang2025robust,fu2026wsb,luo2025online}. Deep RL—using PPO~\cite{schulman2017proximal} or residual policies~\cite{johannink2019residual}—has been applied to proximity guidance~\cite{hovell2021deep,qu2022spacecraft}, SE(3) docking~\cite{yang2025se3}, meta-RL~\cite{federici2022meta}, attention/astrodynamics-informed control~\cite{zhang2025attention,wei2026astrodynamics}, and Lyapunov-stabilized aerospace RL~\cite{chen2026adviser,chen2026safe}. Run-time assurance pairs RL with continuous-, sampled-, or discrete-time control barrier functions (CBFs)~\cite{ames2019cbf,agrawal2017discrete,breeden2022guaranteed,breeden2023autonomous,breeden2023robust,dunlap2023rta,vanwijk2024safe}. Still, two gaps remain: (i) nominal QP-based CBFs lose forward invariance when thrust authority drops unexpectedly, and (ii) model-free RL needs massive sample budgets to learn fuel-optimal bang-coast-bang profiles.
+
+To close these gaps, we propose Physics-Adaptive Safe Residual Learning (PAS-RL, Fig.~\ref{fig:framework}), which estimates per-axis thrust authority and residual acceleration online from noisy 6-D LVLH states, adapts an analytical bang-coast-bang CWH prior, refines fuel economy via a coasting-gated residual PPO actor, and guarantees KOZ safety with a solver-free discrete-time braking-distance CBF (DT-BCBF). Our contributions are:
+\begin{enumerate}
+\item An integral-window estimator (RADE) with proven $K^{2}$ noise-variance suppression coupled to an analytical bang-coast-bang CWH prior, recovering 30\%--65\% faults and cutting propellant by over 30\%.
+\item A solver-free, authority-adaptive DT-BCBF with formal recursive-feasibility, 1-D bisection convergence, and discrete-time KOZ invariance guarantees, achieving 0.0\% KOZ violations at 0.085~ms/step on CPU.
+\item A coasting-gated residual RL policy trained in 3.93M steps (130$\times$ fewer than scratch PPO), verified across five seeds, ablations, OOD sweeps, and zero-shot nonlinear $J_2$ transfer.
+\end{enumerate}
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+\subsection{Relative Orbital Dynamics}
+\label{sec:dynamics}
+
+Following~\cite{fehse2003automated,clohessy1960terminal}, consider a chaser of mass $m$ approaching a passive target in a circular Keplerian orbit of radius $a$ and mean motion $n = \sqrt{\mu / a^{3}}$, where $\mu$ is Earth's gravitational parameter. Let $(\mathbf{r}_{\mathrm{t}}, \mathbf{v}_{\mathrm{t}})$ and $(\mathbf{r}_{\mathrm{c}}, \mathbf{v}_{\mathrm{c}})$ denote target and chaser ECI states. The target-centered LVLH triad $(\hat{\mathbf{r}}, \hat{\mathbf{t}}, \hat{\mathbf{h}})$—radial ($x$), along-track ($y$), and orbit-normal ($z$)—is (Fig.~\ref{fig:geometry})
+\begin{equation}
+\hat{\mathbf{r}} = \frac{\mathbf{r}_{\mathrm{t}}}{\|\mathbf{r}_{\mathrm{t}}\|_2}, \qquad \hat{\mathbf{h}} = \frac{\mathbf{r}_{\mathrm{t}} \times \mathbf{v}_{\mathrm{t}}}{\|\mathbf{r}_{\mathrm{t}} \times \mathbf{v}_{\mathrm{t}}\|_2}, \qquad \hat{\mathbf{t}} = \hat{\mathbf{h}} \times \hat{\mathbf{r}},
+\label{eq:lvlh_triad}
+\end{equation}
+with rotation $\mathbf{R}_{\mathrm{I}}^{\mathrm{L}} = [\hat{\mathbf{r}},\, \hat{\mathbf{t}},\, \hat{\mathbf{h}}]^{\top}$ and angular rate $\boldsymbol{\omega} = (\mathbf{r}_{\mathrm{t}} \times \mathbf{v}_{\mathrm{t}})/\|\mathbf{r}_{\mathrm{t}}\|_2^{2}$, giving LVLH state $\mathbf{x} = [\mathbf{p}^{\top}, \mathbf{v}^{\top}]^{\top} \in \mathbb{R}^{6}$ via $\mathbf{p} = \mathbf{R}_{\mathrm{I}}^{\mathrm{L}}(\mathbf{r}_{\mathrm{c}} - \mathbf{r}_{\mathrm{t}})$ and $\mathbf{v} = \mathbf{R}_{\mathrm{I}}^{\mathrm{L}}(\mathbf{v}_{\mathrm{c}} - \mathbf{v}_{\mathrm{t}} - \boldsymbol{\omega} \times (\mathbf{r}_{\mathrm{c}} - \mathbf{r}_{\mathrm{t}}))$~\cite{fehse2003automated}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.88\columnwidth]{fig_problem_geometry.pdf}
+  \caption{Orbital rendezvous geometry in the target-centered LVLH frame $(\hat{\mathbf{r}}, \hat{\mathbf{t}}, \hat{\mathbf{h}})$ showing the keep-out zone and hollow capture shell.}
+  \label{fig:geometry}
+\end{figure}
+
+For $\|\mathbf{p}\|_2 \ll a$, linearizing two-body motion about the circular orbit yields the CWH equations~\cite{clohessy1960terminal} with control force $\mathbf{F} \in \mathbb{R}^{3}$ and perturbation $\mathbf{d} \in \mathbb{R}^{3}$:
+\begin{equation}
+\dot{\mathbf{p}} = \mathbf{v}, \qquad \dot{\mathbf{v}} = \mathbf{G}\mathbf{p} + \mathbf{H}\mathbf{v} + \frac{1}{m}\mathbf{F} + \mathbf{d},
+\label{eq:cwh_cont}
+\end{equation}
+where $\mathbf{G} = \operatorname{diag}(3n^{2}, 0, -n^{2})$ and
+\begin{equation}
+\mathbf{H} = \begin{bmatrix} 0 & 2n & 0 \\ -2n & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}.
+\label{eq:cwh_GH}
+\end{equation}
+Under the multiplicative loss-of-effectiveness (LOE) fault model~\cite{jiang2016fixed} with command $\mathbf{u}_t \in \mathcal{U} = [-1, 1]^{3}$, thrust bound $F_{\max}$, and unknown health $\boldsymbol{\eta} = [\eta_x, \eta_y, \eta_z]^{\top} \in (0, 1]^{3}$, delivered thrust is $\mathbf{F}_t = F_{\max}\operatorname{diag}(\boldsymbol{\eta})\mathbf{u}_t$. With effective authority $\mathbf{A}_{\mathrm{eff}} = (F_{\max}/m)\operatorname{diag}(\boldsymbol{\eta}) = \operatorname{diag}(a_{\mathrm{eff},x}, a_{\mathrm{eff},y}, a_{\mathrm{eff},z})$, symplectic-Euler discretization at step $\Delta t$ gives
+\begin{align}
+\mathbf{v}_{t+1} &= \mathbf{v}_t + \Delta t\bigl(\mathbf{G}\mathbf{p}_t + \mathbf{H}\mathbf{v}_t + \mathbf{A}_{\mathrm{eff}}\mathbf{u}_t + \mathbf{d}_t\bigr), \label{eq:symp_v} \\
+\mathbf{p}_{t+1} &= \mathbf{p}_t + \Delta t\,\mathbf{v}_{t+1}. \label{eq:symp_p}
+\end{align}
+By the rocket mass-flow relation~\cite{fehse2003automated}, propellant mass accumulates as
+\begin{equation}
+m_{\mathrm{fuel},t+1} = m_{\mathrm{fuel},t} + \frac{\|\mathbf{F}_t\|_2\,\Delta t}{I_{sp}\,g_0},
+\label{eq:fuel}
+\end{equation}
+where $I_{sp}$ is the specific impulse and $g_0 = 9.80665~\mathrm{m/s^2}$.
+
+For high-fidelity zero-shot verification beyond linearized CWH dynamics, both spacecraft are propagated in ECI coordinates $\mathbf{r} = [X, Y, Z]^{\top}$ under nonlinear two-body gravity and $J_2$ zonal oblateness~\cite{fehse2003automated}:
+\begin{equation}
+\ddot{\mathbf{r}} = -\frac{\mu}{\|\mathbf{r}\|_2^{3}}\mathbf{r} + \mathbf{a}_{J_2}(\mathbf{r}) + \mathbf{a}_{\mathrm{cmd,ECI}},
+\label{eq:eci_j2}
+\end{equation}
+where the $J_2$ perturbation acceleration ($J_2 = 1.08263 \times 10^{-3}$, Earth equatorial radius $R_{\oplus} = 6378.137~\mathrm{km}$) is
+\begin{equation}
+\mathbf{a}_{J_2}(\mathbf{r}) = -\frac{3\,J_2\,\mu\,R_{\oplus}^{2}}{2\,\|\mathbf{r}\|_2^{5}}
+\begin{bmatrix}
+X\bigl(1 - 5Z^{2}/\|\mathbf{r}\|_2^{2}\bigr) \\
+Y\bigl(1 - 5Z^{2}/\|\mathbf{r}\|_2^{2}\bigr) \\
+Z\bigl(3 - 5Z^{2}/\|\mathbf{r}\|_2^{2}\bigr)
+\end{bmatrix},
+\label{eq:j2_acc}
+\end{equation}
+integrated via fourth-order Runge--Kutta and mapped to LVLH via~\eqref{eq:lvlh_triad} at each control step.
+
+\subsection{Partial Observability and Uncertainty Model}
+\label{sec:uncertainty}
+
+Following~\cite{fehse2003automated,hablani2002guidance}, the guidance law observes only the noisy 6-D LVLH state $\mathbf{o}_t = \mathbf{x}_t + \mathbf{w}_t = [\mathbf{o}_{p,t}^{\top},\, \mathbf{o}_{v,t}^{\top}]^{\top} \in \mathbb{R}^{6}$,
+\begin{equation}
+\mathbf{w}_{p,t} \sim \mathcal{N}(\mathbf{0}, \sigma_p^{2}\mathbf{I}_3), \qquad \mathbf{w}_{v,t} \sim \mathcal{N}(\mathbf{0}, \sigma_v^{2}\mathbf{I}_3),
+\label{eq:obs}
+\end{equation}
+while remaining propellant $m_{\mathrm{fuel}}^{\max} - m_{\mathrm{fuel},t}$, elapsed time $t$, plant parameters $(m, F_{\max}, I_{sp})$, and health $\boldsymbol{\eta}$ remain unobserved.
+
+\subsection{Nested Hollow-Shell Constraints and Control Objective}
+\label{sec:constraints}
+
+Following~\cite{weiss2015model,lu2013autonomous,breeden2022guaranteed}, the trajectory must obey keep-out, range, and propellant constraints for all $t \in \{0, \dots, T\}$ ($T \le T_{\max}$):
+\begin{equation}
+\|\mathbf{p}_t\|_2 \ge r_{\mathrm{koz}}, \quad \|\mathbf{p}_t\|_2 \le r_{\max}, \quad m_{\mathrm{fuel},t} < m_{\mathrm{fuel}}^{\max}.
+\label{eq:path_cons}
+\end{equation}
+Mission success requires entering the capture set~\cite{fehse2003automated}
+\begin{equation}
+\mathcal{X}_{\mathrm{goal}} = \bigl\{(\mathbf{p}, \mathbf{v}) : r_{\mathrm{koz}} \le \|\mathbf{p}\|_2 < r_{\mathrm{goal}},\; \|\mathbf{v}\|_2 < v_{\mathrm{goal}}\bigr\}
+\label{eq:goal_set}
+\end{equation}
+within $T_{\max}$ steps without violating~\eqref{eq:path_cons}, forming a non-convex hollow shell of thickness $r_{\mathrm{goal}} - r_{\mathrm{koz}}$.
+
+We seek a causal policy $\mathbf{u}_t = \pi(\mathbf{o}_{0:t}, \mathbf{u}_{0:t-1}) \in \mathcal{U}$ minimizing expected propellant mass:
+\begin{equation}
+\min_{\pi}\; J(\pi) = \mathbb{E}\!\left[\sum_{t=0}^{T-1} \frac{\|\mathbf{F}_t\|_2\,\Delta t}{I_{sp}\,g_0}\right]
+\label{eq:opt_obj}
+\end{equation}
+subject to~\eqref{eq:symp_v}--\eqref{eq:fuel} (or~\eqref{eq:eci_j2}--\eqref{eq:j2_acc}), path constraints~\eqref{eq:path_cons}, and terminal capture~\eqref{eq:goal_set}.
+
+\section{Physics-Adaptive Safe Residual Learning}
+\label{sec:method}
+
+\subsection{Integral-Window Online Authority Estimation}
+\label{sec:rade}
+
+Under single-step velocity differencing $(\mathbf{o}_{v,t} - \mathbf{o}_{v,t-1})/\Delta t$, noise $\sigma_v$ yields acceleration noise $\sqrt{2}\sigma_v/\Delta t$, exceeding nominal thrust acceleration $a_{\mathrm{nom}} = F_{\max}/m$ by over $3\times$. To suppress noise while tracking faults rapidly, RADE accumulates non-overlapping windows of $K$ steps.
+
+Summing~\eqref{eq:symp_v} over $K$ steps and dividing by $K\Delta t$ gives the integral-window regression
+\begin{align}
+\bar{\mathbf{y}}_k &= \frac{\mathbf{o}_{v,kK} - \mathbf{o}_{v,(k-1)K}}{K\Delta t} - \frac{1}{K}\sum_{i=1}^{K}\mathbf{a}_{\mathrm{nat},kK-i} \nonumber\\
+&= \mathbf{A}_{\mathrm{eff}}\bar{\mathbf{u}}_k + \mathbf{d}_k + \bar{\boldsymbol{\varepsilon}}_k,
+\label{eq:rade_reg}
+\end{align}
+where $\mathbf{a}_{\mathrm{nat},t} = \mathbf{G}\mathbf{o}_{p,t} + \mathbf{H}\mathbf{o}_{v,t}$ and $\bar{\mathbf{u}}_k = \frac{1}{K}\sum_{i=1}^{K}\mathbf{u}_{kK-i}$. Telescoping cuts velocity-noise variance by $K^{2}$ ($64\times$ for $K=8$).
+
+For each axis $j \in \{x, y, z\}$, let $\boldsymbol{\theta}_j = [a_{\mathrm{eff},j},\, d_j]^{\top}$ and $\boldsymbol{\phi}_{k,j} = [\bar{u}_{k,j},\, 1]^{\top}$, initialized at $\hat{\boldsymbol{\theta}}_{0,j} = [a_{\mathrm{nom}},\, 0]^{\top}$ and $\mathbf{P}_{0,j} = \operatorname{diag}(p_{a0}, p_{d0})$ with $p_{a0} \gg p_{d0}$ so thrusting innovations attribute primarily to authority shifts. When $|\bar{u}_{k,j}| \ge u_{\min}$, RADE runs forgetting-factor RLS with clipped innovation $e_{k,j} = \operatorname{clip}(\bar{y}_{k,j} - \boldsymbol{\phi}_{k,j}^{\top}\hat{\boldsymbol{\theta}}_{k-1,j},\, -e_{\max}, e_{\max})$:
+\begin{align}
+\mathbf{k}_{k,j} &= \frac{\mathbf{P}_{k-1,j}\boldsymbol{\phi}_{k,j}}{\lambda_{\mathrm{rls}} + \boldsymbol{\phi}_{k,j}^{\top}\mathbf{P}_{k-1,j}\boldsymbol{\phi}_{k,j}}, \label{eq:rls_k} \\
+\hat{\boldsymbol{\theta}}_{k,j} &= \Pi_{\Theta}\!\left(\hat{\boldsymbol{\theta}}_{k-1,j} + \mathbf{k}_{k,j}\,e_{k,j}\right), \label{eq:rls_theta} \\
+\mathbf{P}_{k,j} &= \frac{1}{\lambda_{\mathrm{rls}}}\bigl(\mathbf{I}_2 - \mathbf{k}_{k,j}\boldsymbol{\phi}_{k,j}^{\top}\bigr)\mathbf{P}_{k-1,j}, \label{eq:rls_P}
+\end{align}
+where $\Pi_{\Theta}$ projects $\hat{a}_{\mathrm{eff},j} \in [a_{\min}, a_{\max}]$ and $|\hat{d}_j| \le d_{\max}$. During coasting ($|\bar{u}_{k,j}| < u_{\min}$), $\hat{a}_{\mathrm{eff},j}$ is held fixed while $\hat{d}_j$ updates via exponential averaging.
+
+\begin{lemma}[Integral-Window MSE Bound]
+\label{lem:rade}
+Under zero-mean independent Gaussian measurement noise $\mathbf{w}_{p,t} \sim \mathcal{N}(\mathbf{0}, \sigma_p^{2}\mathbf{I}_3)$ and $\mathbf{w}_{v,t} \sim \mathcal{N}(\mathbf{0}, \sigma_v^{2}\mathbf{I}_3)$, the non-overlapping $K$-step integral innovation noise $\bar{\boldsymbol{\varepsilon}}_k$ in~\eqref{eq:rade_reg} forms a 1-dependent moving-average $\mathrm{MA}(1)$ process across windows ($\operatorname{Cov}(\bar{\varepsilon}_{k,j}, \bar{\varepsilon}_{k',j}) = 0$ for $|k - k'| \ge 2$ and $-\sigma_v^{2}/(K\Delta t)^{2}$ for $|k - k'| = 1$) with exact per-axis variance
+\begin{equation}
+\operatorname{Var}(\bar{\varepsilon}_{k,j}) = \frac{2\sigma_v^{2}}{K^{2}\Delta t^{2}} + \frac{\sigma_p^{2}\|\mathbf{g}_j\|_2^{2} + \sigma_v^{2}\|\mathbf{h}_j\|_2^{2}}{K},
+\label{eq:rade_var}
+\end{equation}
+where $\mathbf{g}_j^{\top}$ and $\mathbf{h}_j^{\top}$ denote the $j$-th rows of $\mathbf{G}$ and $\mathbf{H}$. Moreover, if axis $j$ satisfies window-wise persistent excitation $\sum_{m=k-L+1}^{k}\lambda_{\mathrm{rls}}^{k-m}\boldsymbol{\phi}_{m,j}\boldsymbol{\phi}_{m,j}^{\top} \succeq \beta_0 \mathbf{I}_2$ ($\beta_0 > 0$) with piecewise-constant $\boldsymbol{\theta}_j$, then the estimation error $\tilde{\boldsymbol{\theta}}_{k,j} = \hat{\boldsymbol{\theta}}_{k,j} - \boldsymbol{\theta}_j$ of~\eqref{eq:rls_k}--\eqref{eq:rls_P} satisfies
+\begin{equation}
+\mathbb{E}\!\left[\|\tilde{\boldsymbol{\theta}}_{k,j}\|_2^{2}\right] \le c_1\,\lambda_{\mathrm{rls}}^{k}\|\tilde{\boldsymbol{\theta}}_{0,j}\|_2^{2} + \frac{c_2\,(1-\lambda_{\mathrm{rls}})}{\beta_0}\operatorname{Var}(\bar{\varepsilon}_{k,j})
+\label{eq:rade_mse}
+\end{equation}
+for constants $c_1, c_2 > 0$ depending only on $(\mathbf{P}_{0,j}, \beta_0)$.
+\end{lemma}
+\begin{IEEEproof}
+Substituting~\eqref{eq:obs} into~\eqref{eq:rade_reg} telescopes the velocity differences across steps $(k-1)K$ to $kK$, yielding
+$\bar{\boldsymbol{\varepsilon}}_k = (\mathbf{w}_{v,kK} - \mathbf{w}_{v,(k-1)K})/(K\Delta t) - \frac{1}{K}\sum_{i=1}^{K}(\mathbf{G}\mathbf{w}_{p,kK-i} + \mathbf{H}\mathbf{w}_{v,kK-i})$.
+Since $\mathbf{w}_{p,t}$ and $\mathbf{w}_{v,t}$ are mutually independent and i.i.d.\ in time and $\mathbf{h}_j^{\top}\mathbf{e}_j = 0$, taking the variance gives~\eqref{eq:rade_var}. Adjacent windows share only the boundary velocity noise $\mathbf{w}_{v,kK}$ with opposite signs, giving lag-1 covariance $-\sigma_v^{2}/(K\Delta t)^{2}$ and zero covariance for lags $\ge 2$. With $n \sim 10^{-3}~\mathrm{rad/s}$, the $\mathcal{O}(n^{2}/K)$ coupling term is negligible versus $2\sigma_v^{2}/(K^{2}\Delta t^{2})$, yielding $K^{2}$-fold ($64\times$) variance reduction. Under persistent excitation $\beta_0\mathbf{I}_2$, $\mathbf{P}_{k,j}^{-1}$ remains uniformly positive definite; combining bounded $\mathrm{MA}(1)$ lag-1 dependence with non-expansiveness of the convex projection $\Pi_{\Theta}$ yields~\eqref{eq:rade_mse}.
+\end{IEEEproof}
+
+\begin{remark}[Persistent Excitation]
+Because the initial transfer impulse saturates active RCS axes ($|\bar{u}_{k,j}| \approx 1 \gg u_{\min}$) for the first 80--150~s, RADE receives high-SNR excitation well before terminal braking; zero-thrust coasting then holds $\hat{\mathbf{a}}_{\mathrm{eff},t}$ drift-free while $\hat{\mathbf{d}}_t$ tracks secular $J_2$ residuals.
+\end{remark}
+
+\subsection{Adaptive Bang-Coast-Bang Orbital Prior}
+\label{sec:prior}
+
+Classical two-impulse CWH guidance incurs $\approx 1.0~\mathrm{ms}$/step on CPU for numerical matrix exponentials and wastes propellant via continuous minimum-energy ($L_2$) ZEM/ZEV thrusting instead of natural orbital coasting.
+
+PAS-RL uses the exact closed-form CWH STM $\Phi(\tau)$ ($\tau = t_{\mathrm{go}}$, $s = \sin(n\tau)$, $c = \cos(n\tau)$)~\cite{clohessy1960terminal}. Since $\Phi_{rv}(\tau)$ decouples into a $2\times 2$ in-plane block $(x, y)$ and scalar $z$, the transfer to latched hold point $\mathbf{r}_{\mathrm{f}} = \rho_{\mathrm{h}}\mathbf{p}_0/\|\mathbf{p}_0\|_2$ ($\rho_{\mathrm{h}} \in (r_{\mathrm{koz}}, r_{\mathrm{goal}})$) is solved analytically:
+\begin{align}
+\mathbf{ZEM} &= \mathbf{r}_{\mathrm{f}} - \bigl(\Phi_{rr}\mathbf{p}_t + \Phi_{rv}\mathbf{v}_t\bigr), \nonumber\\
+\mathbf{ZEV} &= -\bigl(\Phi_{vr}\mathbf{p}_t + \Phi_{vv}\mathbf{v}_t\bigr), \label{eq:zem_zev} \\
+\Delta\mathbf{v}_1 &= \Phi_{rv}^{-1}\mathbf{ZEM}, \qquad \Delta\mathbf{v}_2 = \mathbf{ZEV} - \Phi_{vv}\Delta\mathbf{v}_1. \label{eq:dv12}
+\end{align}
+Using the live per-axis authority $\hat{\mathbf{a}}_{\mathrm{eff},t}$ from RADE, the required per-axis finite-burn durations are
+\begin{equation}
+t_{\mathrm{b}1} = \max_{j}\frac{|\Delta v_{1,j}|}{\hat{a}_{\mathrm{eff},j}\Delta t}, \qquad t_{\mathrm{b}2} = \max_{j}\frac{|\Delta v_{2,j}|}{\hat{a}_{\mathrm{eff},j}\Delta t}.
+\label{eq:burn_time}
+\end{equation}
+Whenever $t + t_{\mathrm{b}1} + t_{\mathrm{b}2} + t_{\mathrm{margin}} > T_{\mathrm{arr}}$, the arrival schedule $T_{\mathrm{arr}}$ ratchets online up to $T_{\mathrm{cap}} < T_{\max}$ (snapping off the half-orbital singularity $n T_{\mathrm{arr}} = k\pi$).
+
+By Pontryagin's Maximum Principle, minimum-fuel ($L_1$) orbital rendezvous follows a bang-coast-bang structure. Defining the terminal braking window threshold $t_{\mathrm{w}} = t_{\mathrm{b}2}\Delta t + t_{\mathrm{brk}}$, the adaptive prior separates cruise from terminal braking:
+\begin{equation}
+\mathbf{u}_{\mathrm{prior},t} = \begin{cases}
+\operatorname{clip}\!\bigl(\frac{\Delta\mathbf{v}_1}{\hat{\mathbf{a}}_{\mathrm{eff},t}\Delta t}\bigr), & t_{\mathrm{go}} > t_{\mathrm{w}},\;\|\Delta\mathbf{v}_1\|_2 > \epsilon_{\mathrm{c}}, \\[5pt]
+\mathbf{0}, & t_{\mathrm{go}} > t_{\mathrm{w}},\;\|\Delta\mathbf{v}_1\|_2 \le \epsilon_{\mathrm{c}}, \\[3pt]
+\operatorname{clip}\!\bigl(\frac{\mathbf{a}_{\mathrm{zz}} - \hat{\mathbf{d}}_t}{\hat{\mathbf{a}}_{\mathrm{eff},t}}\bigr), & t_{\mathrm{go}} \le t_{\mathrm{w}},
+\end{cases}
+\label{eq:bang_coast_prior}
+\end{equation}
+where $\mathbf{a}_{\mathrm{zz}} = 6\,\mathbf{ZEM}/t_{\mathrm{go}}^{2} - 2\,\mathbf{ZEV}/t_{\mathrm{go}}$, division is elementwise, $\epsilon_{\mathrm{c}} = \epsilon_{\mathrm{coast}}$, and $\operatorname{clip}(\cdot)$ bounds each axis to $[-1, 1]$. The deadzone $\epsilon_{\mathrm{c}}$ enables zero-propellant mid-course CWH coasting while suppressing noise-induced RCS chatter.
+
+\begin{proposition}[CWH Nonsingularity and PMP]
+\label{prop:cwh_pmp}
+For any remaining flight time $\tau \in (0, \pi/n)$, the closed-form CWH velocity-to-position block $\Phi_{rv}(\tau)$ is globally nonsingular with
+\begin{align}
+\det\Phi_{rv}^{\mathrm{xy}}(\tau) &= \frac{8\bigl(1 - \cos(n\tau)\bigr) - 3\,n\tau\sin(n\tau)}{n^{2}} > 0, \nonumber \\
+\Phi_{rv}^{z}(\tau) &= \frac{\sin(n\tau)}{n} > 0.
+\label{eq:cwh_det}
+\end{align}
+Furthermore, for the continuous-time minimum-fuel rendezvous problem minimizing $\int_0^{T} \frac{F_{\max}}{I_{sp}g_0}\|\operatorname{diag}(\boldsymbol{\eta})\mathbf{u}\|_2\,dt$ under~\eqref{eq:cwh_cont}, any non-singular optimal control $\mathbf{u}^{*}(t)$ obeys a bang-coast-bang switching law governed by Lawden's primer vector $\mathbf{p}_{\lambda}(t) = -\boldsymbol{\lambda}_v(t)$.
+\end{proposition}
+\begin{IEEEproof}
+From the analytical CWH STM~\cite{clohessy1960terminal}, $\Phi_{rv}^{\mathrm{xy}}(\tau) = \frac{1}{n}\bigl[\begin{smallmatrix} s & 2(1-c) \\ -2(1-c) & 4s - 3n\tau \end{smallmatrix}\bigr]$ where $s = \sin(n\tau)$ and $c = \cos(n\tau)$. Expanding its determinant and applying $s^{2} + c^{2} = 1$ yields $\det\Phi_{rv}^{\mathrm{xy}}(\tau) = n^{-2}[4(1-c)^{2} + s(4s - 3n\tau)] = n^{-2}[8(1-c) - 3n\tau s]$. Setting $\phi = n\tau \in (0, \pi)$, using $1 - \cos\phi = 2\sin^{2}(\phi/2)$ and $\sin\phi = 2\sin(\phi/2)\cos(\phi/2)$ gives $8(1-c) - 3\phi s = 2\sin(\phi/2)[8\sin(\phi/2) - 3\phi\cos(\phi/2)] > 0$ since $\tan(\phi/2) > \phi/2 > 3\phi/8$ on $(0, \pi)$, while $\Phi_{rv}^{z}(\tau) = \sin\phi/n > 0$. Because $n T_{\max} \approx 1.13 < \pi$,~\eqref{eq:dv12} is singularity-free over the entire mission. For fuel optimality, the Pontryagin Hamiltonian $\mathcal{H} = \frac{F_{\max}}{I_{sp}g_0}\|\operatorname{diag}(\boldsymbol{\eta})\mathbf{u}\|_2 + \boldsymbol{\lambda}_p^{\top}\mathbf{v} + \boldsymbol{\lambda}_v^{\top}(\mathbf{G}\mathbf{p} + \mathbf{H}\mathbf{v} + \mathbf{A}_{\mathrm{eff}}\mathbf{u})$ is minimized over $\mathbf{u} \in \mathcal{U}$ by maximizing $(\mathbf{A}_{\mathrm{eff}}\mathbf{p}_{\lambda})^{\top}\mathbf{u} - \frac{F_{\max}}{I_{sp}g_0}\|\operatorname{diag}(\boldsymbol{\eta})\mathbf{u}\|_2$, which yields $\mathbf{u}^{*} = \mathbf{0}$ whenever $\|\mathbf{p}_{\lambda}(t)\|_2 < m/(I_{sp}g_0)$ (coasting arc) and saturated boundary thrust otherwise (burn arc), structurally motivating~\eqref{eq:bang_coast_prior}.
+\end{IEEEproof}
+
+\subsection{Residual Policy and Coasting Gate}
+\label{sec:residual}
+
+While~\eqref{eq:bang_coast_prior} captures macro-level orbital fuel structure, residual RL further optimizes propellant consumption under noisy observations, finite-burn CWH coupling, and $J_2$ drift. A compact two-layer $\tanh$ multilayer perceptron ($2\times 64$ hidden units, $\approx 5.6\text{K}$ parameters) maps strictly causal physics-normalized features
+\begin{equation}
+\begin{aligned}
+\mathbf{z}_t = \Bigl[&\frac{\mathbf{o}_{p,t}^{\top}}{\max(\|\mathbf{o}_{p,t}\|_2, 10)},\; \frac{\ln(1+\|\mathbf{o}_{p,t}\|_2)}{\ln(2001)},\; \frac{\mathbf{o}_{v,t}^{\top}}{5}, \\
+&\frac{\hat{\mathbf{a}}_{\mathrm{eff},t}^{\top}}{a_{\mathrm{nom}}}-\mathbf{1}^{\top},\; \frac{\hat{\mathbf{d}}_t^{\top}}{a_{\mathrm{nom}}},\; \mathbf{u}_{\mathrm{prior},t}^{\top}\Bigr]^{\top} \in \mathbb{R}^{16}
+\end{aligned}
+\label{eq:features}
+\end{equation}
+to a 4-D action $[\Delta\mathbf{u}_t^{\top},\, \delta_{g,t}]^{\top} \in [-1, 1]^{4}$, combined with the prior via a learned coasting gate $g_t$:
+\begin{align}
+g_t &= \sigma\bigl(b_g + 3\,\delta_{g,t}\bigr) \in (0, 1), \nonumber\\
+\mathbf{u}_{\mathrm{des},t} &= \operatorname{clip}\!\bigl(g_t\,\mathbf{u}_{\mathrm{prior},t} + \rho_{\mathrm{res}}\Delta\mathbf{u}_t\bigr).
+\label{eq:residual_comb}
+\end{align}
+The output layer is zero-initialized with gate bias $b_g = 2.5$ ($\sigma(2.5) \approx 0.924$), ensuring near-100\% success from iteration zero. Training uses PPO with horizon-matched discount $\gamma = 0.999$ (effective horizon $1000~\mathrm{s}$ matching mission duration) and fuel-aware shaping $r_{\mathrm{train},t} = r_{\mathrm{env},t} - w_{\mathrm{fuel}}\|\mathbf{u}_{\mathrm{safe},t}\|_2$.
+
+\subsection{Solver-Free Braking-Distance Safety Filter}
+\label{sec:cbf}
+
+To guarantee KOZ avoidance ($\|\mathbf{p}\|_2 \ge r_{\mathrm{koz}}$) under saturation and faults without a QP solver, we design a discrete-time braking-distance CBF (DT-BCBF).
+
+Let $r = \|\mathbf{p}\|_2$, outward unit normal $\hat{\mathbf{p}} = \mathbf{p}/r$, and inward closing speed $v_{\mathrm{in}} = \max(0,\, -\hat{\mathbf{p}}^{\top}\mathbf{v})$. Under per-axis box limits $\mathbf{u} \in [-1, 1]^{3}$, the maximum achievable outward radial deceleration using estimated authority $\hat{\mathbf{A}}_{\mathrm{eff},t}$ is
+\begin{align}
+a_{\mathrm{rad}}^{\max}(\hat{\mathbf{p}}) &= \max_{\mathbf{u} \in [-1, 1]^{3}} \hat{\mathbf{p}}^{\top}\hat{\mathbf{A}}_{\mathrm{eff},t}\mathbf{u} \nonumber\\
+&= \sum_{j=1}^{3} |\hat{p}_j|\,\hat{a}_{\mathrm{eff},j,t} = \|\hat{\mathbf{A}}_{\mathrm{eff},t}\hat{\mathbf{p}}\|_1.
+\label{eq:amax_rad}
+\end{align}
+Accounting for inward natural orbital and disturbance acceleration $a_{\mathrm{nat,in}}(\mathbf{x}) = \max\bigl(0,\, -\hat{\mathbf{p}}^{\top}(\mathbf{G}\mathbf{p} + \mathbf{H}\mathbf{v} + \hat{\mathbf{d}}_t)\bigr)$ and a conservative authority margin $\gamma_{\mathrm{s}} \in (0, 1)$, the guaranteed outward braking authority is
+\begin{equation}
+a_{\mathrm{avail}}(\mathbf{x}) = \max\bigl(\gamma_{\mathrm{s}}\|\hat{\mathbf{A}}_{\mathrm{eff},t}\hat{\mathbf{p}}\|_1 - a_{\mathrm{nat,in}}(\mathbf{x}),\; a_{\epsilon}\bigr).
+\label{eq:a_avail}
+\end{equation}
+We define the discrete-time braking-distance barrier function
+\begin{equation}
+h(\mathbf{p}, \mathbf{v}) = \|\mathbf{p}\|_2 - r_{\mathrm{s}} - \frac{v_{\mathrm{in}}^{2}}{2\,a_{\mathrm{avail}}(\mathbf{x})} - v_{\mathrm{in}}\Delta t,
+\label{eq:dt_bcbf}
+\end{equation}
+where $r_{\mathrm{s}} = r_{\mathrm{koz}} + \delta_{\mathrm{s}} > r_{\mathrm{koz}}$ is the buffered safe radius and the $-v_{\mathrm{in}}\Delta t$ term explicitly accounts for the one-step symplectic-Euler position slip in~\eqref{eq:symp_p}.
+
+Given one-step lookahead $\hat{\mathbf{x}}_{t+1}(\mathbf{u})$ from~\eqref{eq:symp_v}--\eqref{eq:symp_p} with $(\hat{\mathbf{A}}_{\mathrm{eff},t}, \hat{\mathbf{d}}_t)$, the safety filter enforces the discrete-time CBF condition~\cite{agrawal2017discrete}
+\begin{equation}
+h\bigl(\hat{\mathbf{x}}_{t+1}(\mathbf{u}_t)\bigr) \ge (1 - \alpha_h)\,\max\bigl(0,\, h(\mathbf{x}_t)\bigr), \qquad \alpha_h \in (0, 1].
+\label{eq:cbf_cond}
+\end{equation}
+If $\mathbf{u}_{\mathrm{des},t}$ satisfies~\eqref{eq:cbf_cond}, it passes unmodified. Otherwise, PAS-RL projects along the box-feasible outward ascent direction $\mathbf{g}_t = \hat{\mathbf{A}}_{\mathrm{eff},t}\hat{\mathbf{p}}_t / \|\hat{\mathbf{A}}_{\mathrm{eff},t}\hat{\mathbf{p}}_t\|_{\infty}$:
+\begin{equation}
+\mathbf{u}(\mu) = \operatorname{clip}\bigl(\mathbf{u}_{\mathrm{des},t} + \mu\,\mathbf{g}_t,\; -1,\; 1\bigr), \quad \mu \in [0, 2.5],
+\label{eq:bisect_map}
+\end{equation}
+solving for the minimal safe step $\mu^{*}$ via $N_{\mathrm{bi}} = 8$ iterations of vectorized 1-D bisection. Algorithm~\ref{alg:pasrl} summarizes the complete online control loop.
+
+\begin{algorithm}[!t]
+\caption{Online PAS-RL Control Step}
+\label{alg:pasrl}
+\footnotesize
+\begin{algorithmic}[1]
+\Require Current 6-D LVLH observation $\mathbf{o}_t = [\mathbf{o}_{p,t}^{\top}, \mathbf{o}_{v,t}^{\top}]^{\top}$
+\Ensure Safe thrust command $\mathbf{u}_{\mathrm{safe},t} \in [-1, 1]^{3}$
+\If{window counter $w = K$}
+  \State Form integral residual $\bar{\mathbf{y}}_k$ via~\eqref{eq:rade_reg} and update $(\hat{\mathbf{a}}_{\mathrm{eff},t}, \hat{\mathbf{d}}_t)$ via~\eqref{eq:rls_k}--\eqref{eq:rls_P}; reset window accumulators
+\EndIf
+\State Compute analytical CWH $(\Delta\mathbf{v}_1, \Delta\mathbf{v}_2, \mathbf{ZEM}, \mathbf{ZEV})$ via~\eqref{eq:zem_zev}--\eqref{eq:dv12}, ratchet $T_{\mathrm{arr}}$ via~\eqref{eq:burn_time}, and form $\mathbf{u}_{\mathrm{prior},t}$ via~\eqref{eq:bang_coast_prior}
+\State Construct 16-D feature $\mathbf{z}_t$ via~\eqref{eq:features}; evaluate actor $[\Delta\mathbf{u}_t, \delta_{g,t}]$ and form $\mathbf{u}_{\mathrm{des},t}$ via~\eqref{eq:residual_comb}
+\If{$h(\hat{\mathbf{x}}_{t+1}(\mathbf{u}_{\mathrm{des},t})) \ge (1 - \alpha_h)\max(0, h(\mathbf{x}_t))$}
+  \State $\mathbf{u}_{\mathrm{safe},t} \leftarrow \mathbf{u}_{\mathrm{des},t}$
+\Else
+  \State Find $\mu^{*}$ via 8-step bisection on~\eqref{eq:bisect_map}; set $\mathbf{u}_{\mathrm{safe},t} \leftarrow \mathbf{u}(\mu^{*})$
+\EndIf
+\State Accumulate $\mathbf{a}_{\mathrm{nat},t}$ and $\mathbf{u}_{\mathrm{safe},t}$ into RADE window; return $\mathbf{u}_{\mathrm{safe},t}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{assumption}
+\label{assump:bounds}
+At every step $t \ge 0$: (i) the initial state lies in the safe set $\mathcal{C}_h = \{\mathbf{x} : h(\mathbf{x}) \ge 0\}$; (ii) the RADE authority estimate satisfies the conservative lower bound $\gamma_{\mathrm{s}}\hat{a}_{\mathrm{eff},j,t} \le a_{\mathrm{eff},j}$ for all $j \in \{x, y, z\}$ (supported with high probability by Lemma~\ref{lem:rade}); and (iii) the one-step unmodeled acceleration error $\epsilon_a$, position noise $\epsilon_p$, and velocity noise $\epsilon_v$ satisfy the safety-buffer bound $\delta_{\mathrm{s}} = r_{\mathrm{s}} - r_{\mathrm{koz}} \ge \epsilon_p + \epsilon_v\Delta t + \frac{1}{2}\epsilon_a\Delta t^{2}$.
+\end{assumption}
+
+\begin{theorem}[Recursive Feasibility and Bisection]
+\label{thm:bisect}
+Consider the symplectic-Euler dynamics~\eqref{eq:symp_v}--\eqref{eq:symp_p} with $\hat{\mathbf{A}}_{\mathrm{eff},t} \succ 0$ and a constant or one-step conservative braking authority $\underline{a} \le \min\bigl(a_{\mathrm{avail}}(\mathbf{x}_t),\, a_{\mathrm{avail}}(\hat{\mathbf{x}}_{t+1})\bigr)$ (e.g., $\underline{a} = \gamma_{\mathrm{s}}\min_j \hat{a}_{\mathrm{eff},j,t} - \bar{a}_{\mathrm{nat,in}} > 0$ under worst-case line-of-sight rotation). For any $\mathbf{x}_t \in \mathcal{C}_h$ with $\|\mathbf{p}_t\|_2 > r_{\mathrm{s}}$:
+\begin{enumerate}
+\item The box-constrained safe set $\mathcal{U}_{\mathrm{safe}}(\mathbf{x}_t) = \{\mathbf{u} \in [-1, 1]^{3} : h(\hat{\mathbf{x}}_{t+1}(\mathbf{u})) \ge (1-\alpha_h)h(\mathbf{x}_t)\}$ is always non-empty; specifically, $\mathbf{u}_{\mathrm{brk}} = \operatorname{sign}(\hat{\mathbf{p}}_t) \in \mathcal{U}_{\mathrm{safe}}(\mathbf{x}_t)$ satisfies $h(\hat{\mathbf{x}}_{t+1}(\mathbf{u}_{\mathrm{brk}})) \ge h(\mathbf{x}_t)$.
+\item Along~\eqref{eq:bisect_map}, $h(\hat{\mathbf{x}}_{t+1}(\mathbf{u}(\mu)))$ is monotonically non-decreasing in $\mu \ge 0$, saturating at $\mathbf{u}_{\mathrm{brk}}$ for $\mu \ge 2$; hence $N_{\mathrm{bi}}$-step bisection finds $\mu^{*}$ within $2.5 \times 2^{-N_{\mathrm{bi}}}$ with zero infeasibility.
+\end{enumerate}
+\end{theorem}
+\begin{IEEEproof}
+Under $\mathbf{u}_{\mathrm{brk}} = \operatorname{sign}(\hat{\mathbf{p}}_t) \in [-1, 1]^{3}$, outward thrust acceleration achieves $\hat{\mathbf{p}}_t^{\top}\hat{\mathbf{A}}_{\mathrm{eff},t}\mathbf{u}_{\mathrm{brk}} = \|\hat{\mathbf{A}}_{\mathrm{eff},t}\hat{\mathbf{p}}_t\|_1 \ge \underline{a} + a_{\mathrm{nat,in}}(\mathbf{x}_t)$ because $\|\hat{\mathbf{A}}_{\mathrm{eff},t}\hat{\mathbf{p}}_t\|_1 \ge \min_j \hat{a}_{\mathrm{eff},j,t}\|\hat{\mathbf{p}}_t\|_2 = \min_j \hat{a}_{\mathrm{eff},j,t}$ for any unit vector $\hat{\mathbf{p}}_t$. Thus $\hat{v}_{\mathrm{in},t+1} \le \max(0,\, v_{\mathrm{in},t} - \underline{a}\Delta t)$ and $\|\hat{\mathbf{p}}_{t+1}\|_2 \ge \|\mathbf{p}_t\|_2 - \hat{v}_{\mathrm{in},t+1}\Delta t$.
+\emph{Case 1 ($v_{\mathrm{in},t} \ge \underline{a}\Delta t$):} Substituting into~\eqref{eq:dt_bcbf} with $\underline{a}$ gives
+\begin{align*}
+h(\hat{\mathbf{x}}_{t+1}) - h(\mathbf{x}_t)
+&\ge -(v_{\mathrm{in},t} - \underline{a}\Delta t)\Delta t + \underline{a}\Delta t^{2} \\
+&\quad + \frac{v_{\mathrm{in},t}^{2} - (v_{\mathrm{in},t} - \underline{a}\Delta t)^{2}}{2\,\underline{a}} \\
+&= \frac{3}{2}\,\underline{a}\Delta t^{2} > 0.
+\end{align*}
+\emph{Case 2 ($0 \le v_{\mathrm{in},t} < \underline{a}\Delta t$):} Here $\hat{v}_{\mathrm{in},t+1} = 0$ and $\|\hat{\mathbf{p}}_{t+1}\|_2 \ge \|\mathbf{p}_t\|_2$, so $h(\hat{\mathbf{x}}_{t+1}) - h(\mathbf{x}_t) \ge v_{\mathrm{in},t}^{2}/(2\underline{a}) + v_{\mathrm{in},t}\Delta t \ge 0$. In both cases $h(\hat{\mathbf{x}}_{t+1}(\mathbf{u}_{\mathrm{brk}})) \ge h(\mathbf{x}_t) \ge (1-\alpha_h)h(\mathbf{x}_t)$ for $\alpha_h \in (0, 1]$, proving recursive feasibility.
+
+For part~2, $\operatorname{sign}(g_{t,j}) = \operatorname{sign}(\hat{p}_{t,j})$ on every axis since $\hat{a}_{\mathrm{eff},j,t} > 0$. Increasing $\mu \ge 0$ moves $u_j(\mu)$ monotonically toward $\operatorname{sign}(\hat{p}_{t,j})$, saturating all axes at $\mu \ge 2$ ($\|\mathbf{g}_t\|_{\infty}=1$, $u_{\mathrm{des},j} \in [-1, 1]$). Hence $\hat{v}_{\mathrm{in},t+1}(\mu)$ is non-increasing and $h(\hat{\mathbf{x}}_{t+1}(\mathbf{u}(\mu)))$ is monotonically non-decreasing, guaranteeing $2^{-N_{\mathrm{bi}}}$ interval halving per bisection step.
+\end{IEEEproof}
+
+\begin{theorem}[Discrete-Time KOZ Invariance]
+\label{thm:invariance}
+Under Assumption~\ref{assump:bounds}, let $\{\mathbf{u}_{\mathrm{safe},t}\}$ be generated by Algorithm~\ref{alg:pasrl}. Then for all $t \ge 0$, the closed-loop trajectory remains strictly outside the keep-out sphere, $\|\mathbf{p}_t\|_2 \ge r_{\mathrm{koz}}$, and satisfies
+\begin{equation}
+\|\mathbf{p}_t\|_2 - r_{\mathrm{koz}} \ge \frac{v_{\mathrm{in},t}^{2}}{2\,a_{\mathrm{avail}}^{\mathrm{true}}(\mathbf{x}_t)} + v_{\mathrm{in},t}\Delta t \ge d_{\mathrm{stop}}^{\mathrm{DT}}(v_{\mathrm{in},t}),
+\label{eq:issf_bound}
+\end{equation}
+where $d_{\mathrm{stop}}^{\mathrm{DT}}(v_{\mathrm{in}}) = \sum_{k=1}^{N}(v_{\mathrm{in}} - k\,a_{\mathrm{avail}}^{\mathrm{true}}\Delta t)_+\Delta t$ is the exact discrete-time symplectic-Euler braking distance over $N = \lfloor v_{\mathrm{in}}/(a_{\mathrm{avail}}^{\mathrm{true}}\Delta t)\rfloor$ steps.
+\end{theorem}
+\begin{IEEEproof}
+By induction on $t$: $h(\mathbf{x}_0) \ge 0$ holds by Assumption~\ref{assump:bounds}(i). Given $h(\mathbf{x}_t) \ge 0$, Theorem~\ref{thm:bisect} guarantees $\mathbf{u}_{\mathrm{safe},t} \in \mathcal{U}_{\mathrm{safe}}(\mathbf{x}_t)$ with $h(\hat{\mathbf{x}}_{t+1}(\mathbf{u}_{\mathrm{safe},t})) \ge (1-\alpha_h)h(\mathbf{x}_t) \ge 0$. By Assumption~\ref{assump:bounds}(ii)--(iii), $a_{\mathrm{avail}}^{\mathrm{true}}(\mathbf{x}_t) \ge a_{\mathrm{avail}}(\mathbf{x}_t)$ and $|\|\mathbf{p}_{t+1}\|_2 - \|\hat{\mathbf{p}}_{t+1}\|_2| \le \delta_{\mathrm{s}} = r_{\mathrm{s}} - r_{\mathrm{koz}}$, establishing the left inequality of~\eqref{eq:issf_bound} and $\|\mathbf{p}_{t+1}\|_2 \ge r_{\mathrm{koz}}$. For the right inequality: if $0 \le v_{\mathrm{in}} < a_{\mathrm{avail}}^{\mathrm{true}}\Delta t$, then $N = 0$ and $d_{\mathrm{stop}}^{\mathrm{DT}}(v_{\mathrm{in}}) = 0 \le v_{\mathrm{in}}^{2}/(2a_{\mathrm{avail}}^{\mathrm{true}}) + v_{\mathrm{in}}\Delta t$. If $N \ge 1$, writing $N = v_{\mathrm{in}}/(a_{\mathrm{avail}}^{\mathrm{true}}\Delta t) - \theta$ with $\theta \in [0, 1)$ gives $d_{\mathrm{stop}}^{\mathrm{DT}}(v_{\mathrm{in}}) = \frac{v_{\mathrm{in}}^{2}}{2a_{\mathrm{avail}}^{\mathrm{true}}} - \frac{1}{2}v_{\mathrm{in}}\Delta t + \frac{\theta(1-\theta)}{2}a_{\mathrm{avail}}^{\mathrm{true}}\Delta t^{2} \le \frac{v_{\mathrm{in}}^{2}}{2a_{\mathrm{avail}}^{\mathrm{true}}} + v_{\mathrm{in}}\Delta t$ (since $\frac{\theta(1-\theta)}{2} \le \frac{1}{8} < \frac{3}{2}N$), completing the proof.
+\end{IEEEproof}
+
+\section{Numerical Results}
+\label{sec:results}
+
+\subsection{Simulation Setup}
+\label{sec:setup}
+
+All experiments run on \texttt{SpaceRendezvousEnv} (commit \texttt{165388c}) with upstream environment code untouched; fault, noise, and nonlinear $J_2$ wrappers reside in isolated evaluation scripts (Table~\ref{tab:params}).
+
+\begin{table}[!t]
+\centering
+\caption{Spacecraft, Orbital, Stress-Test, and PAS-RL Parameters.}
+\label{tab:params}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter Group & Value / Distribution \\
+\midrule
+Target orbit (LEO) & $a=6778~\mathrm{km}$, $n=1.131\times 10^{-3}~\mathrm{rad/s}$, $i=51.6^\circ$ \\
+Nominal chaser & $m=500~\mathrm{kg}$, $F_{\max}=10~\mathrm{N/axis}$, $I_{sp}=300~\mathrm{s}$ \\
+Initial state & $\|\mathbf{p}_0\|_2\in[1000,1500]~\mathrm{m}$, $\|\mathbf{v}_0\|_2\in[0,1]~\mathrm{m/s}$ \\
+Hollow-shell bounds & $r_{\mathrm{koz}}=5~\mathrm{m}$, $r_{\mathrm{goal}}=10~\mathrm{m}$, $v_{\mathrm{goal}}=0.5~\mathrm{m/s}$ \\
+Horizon \& budget & $\Delta t=1~\mathrm{s}$, $T_{\max}=1000~\mathrm{s}$, $m_{\mathrm{fuel}}^{\max}=4.0~\mathrm{kg}$ \\
+Standard DR & $m,F_{\max}\sim\mathcal{U}[0.9,1.1]\times$, $I_{sp}\sim\mathcal{U}[0.95,1.05]\times$ \\
+Thruster fault & Single axis, 30\%--60\% loss ($\eta_j\in[0.40,0.70]$) \\
+Navigation noise & Gaussian $\sigma_p=0.5~\mathrm{m}$, $\sigma_v=0.05~\mathrm{m/s}$ \\
+RADE \& CWH prior & $K=8$, $\lambda_{\mathrm{rls}}=0.92$, $\rho_{\mathrm{h}}=8.5~\mathrm{m}$, $\epsilon_{\mathrm{c}}=0.16~\mathrm{m/s}$ \\
+DT-BCBF \& RL & $r_{\mathrm{s}}=5.45~\mathrm{m}$, $\gamma_{\mathrm{s}}=0.8$, $\alpha_h=0.5$, $\rho_{\mathrm{res}}=0.2$, $\gamma=0.999$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+We compare PAS-RL against six baselines: (1) CWH-2Impulse~\cite{clohessy1960terminal}, receding-horizon two-impulse ZEM/ZEV; (2) CWH-PD, feedback-linearized PD ($w_n = 0.01~\mathrm{rad/s}, \zeta = 1.0$); (3) Glideslope~\cite{hablani2002guidance}, braking corridor targeting 9~m; (4) Convex-MPC~\cite{lu2013autonomous}, default two-stage CVXPY/OSQP with single-linearization KOZ halfspace; (5) PPO-Scratch, model-free PPO under the same 3.93M-step budget; and (6) Nominal RTA-RL, a fixed-authority CBF-shielded residual PPO~\cite{dunlap2023rta,vanwijk2024safe}. PAS-RL and ablations are trained across five seeds $\{7, 13, 21, 42, 101\}$ (three seeds for w/o Prior and PPO-Scratch) for 3.93M steps ($\approx 48~\mathrm{s}$/seed on RTX~4060) under DR, 50\%-rate single-axis faults (up to 55\% loss), and nominal noise. Nonlinear $J_2$, 60\%--65\% faults, 1.5$\times$--3.0$\times$ noise, and Compound OOD are held out; all tests use the same 512 paired episodes (seed~2026).
+
+\input{tables/table_main.tex}
+
+\begin{figure*}[!b]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig2_trajectory_contrast.pdf}
+  \caption{Canonical Compound OOD episode ($J_2$ + DR + 55\% $y$-axis fault + noise): (a) 2-D LVLH path and capture-shell zoom, (b) braking phase portrait, (c) RADE fault ID, (d) bang-coast-bang thrust, (e) cumulative propellant, and (f) DT-BCBF barrier margin.}
+  \label{fig:trajectory}
+\end{figure*}
+
+\subsection{Comparative Performance}
+\label{sec:main_results}
+
+Table~\ref{tab:main_comparison} reports performance across all six regimes. Under Standard DR, CWH-2Impulse drops to 96.5\% success (3.5\% KOZ crashes) from braking overshoot, whereas PAS-RL attains $100.0 \pm 0.0\%$ success, 0.0\% KOZ violations, and 0.98~kg propellant ($-32.0\%$ vs.\ CWH-2Impulse, Wilcoxon $p = 6.9 \times 10^{-86}$). Zero-shot transfer to nonlinear two-body plus $J_2$ dynamics preserves 100.0\% success and 0.98~kg fuel.
+
+Under 30\%--60\% single-axis faults, CWH-2Impulse, CWH-PD, and Glideslope drop to 71.7\% (11.1\% KOZ), 81.8\% (4.5\% KOZ), and 86.3\% (13.7\% timeout), while PAS-RL sustains $99.7 \pm 0.1\%$ success, 0.0\% KOZ violations, and 0.95~kg fuel ($-43.6\%$ vs.\ CWH-2Impulse, $p = 8.6 \times 10^{-86}$). Under navigation noise, Glideslope's high-gain feedback amplifies sensor chatter to 2.52~kg fuel, whereas PAS-RL maintains 100.0\% success at 1.23~kg ($-51.6\%$, $p = 6.9 \times 10^{-86}$). Under Compound OOD ($J_2$ + DR + fault + noise), PAS-RL reaches $99.2 \pm 0.2\%$ success (0.0\% KOZ, 1.33~kg), outperforming CWH-2Impulse (64.8\% / 18.2\% KOZ / 1.78~kg) by 34.3 percentage points and Nominal RTA-RL (95.7\% / 1.35~kg) by 3.5 percentage points while saving 25.1\% fuel ($p = 2.8 \times 10^{-62}$). Benchmark Convex-MPC suffers 15\%--25\% KOZ failures (25.0\% success on Compound OOD) from single-linearization halfspace infeasibility, and PPO-Scratch stays at 0.0\% success at 3.93M steps.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig3_raincloud_fuel.pdf}
+  \caption{Per-episode propellant distributions ($N=512$ paired trials, seed~2026) under (a) Standard DR and (b) Compound OOD.}
+  \label{fig:raincloud}
+\end{figure*}
+
+Fig.~\ref{fig:trajectory} shows a canonical Compound OOD episode with a 55\% $y$-axis fault ($m = 535~\mathrm{kg}, F_{\max} = 9.2~\mathrm{N}$). Assuming nominal $a_{\mathrm{nom}} = 20~\mathrm{mm/s^2}$, CWH-2Impulse breaches the 5~m KOZ (panel~a), while Glideslope and CWH-PD time out after burning 2.74~kg and 1.80~kg. RADE converges to $\hat{a}_{\mathrm{eff},y} \approx 7.7~\mathrm{mm/s^2}$ within 150~s (panel~c); PAS-RL coasts at zero thrust mid-course (panel~d) and captures safely with $h(\mathbf{x}_t) > 0$ (panel~f). Fig.~\ref{fig:raincloud} confirms consistent leftward propellant shifts across all 512 episodes.
+
+\subsection{Ablation Study}
+\label{sec:ablation}
+
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation} isolate each module's contribution. Removing the physics prior collapses success to 0.0\% at 3.93M steps. Under thruster faults (Fig.~\ref{fig:ablation}a), removing online adaptation raises failures from 0.28\% to 4.88\% (0.35\% KOZ, 4.53\% timeout) and lowers Compound OOD success to 95.7\%; removing DT-BCBF introduces 0.82\% KOZ crashes under faults and 0.20\% under Compound OOD, validating Theorem~\ref{thm:invariance}. Across all five regimes (Fig.~\ref{fig:ablation}b), PAS-RL cuts fuel by 17\%--44\% over CWH-2Impulse, with residual PPO adding statistically significant trims over w/o Residual RL ($-2.8\%$ DR, $p = 1.0 \times 10^{-73}$; $-2.5\%$ Noise, $p = 1.3 \times 10^{-58}$; $-1.1\%$ Compound OOD, $p = 1.4 \times 10^{-19}$).
+
+\input{tables/table_ablation.tex}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig5_learning_ablation.pdf}
+  \caption{Ablation and fuel comparison: (a) thruster-fault failure breakdown (KOZ vs.\ timeout) and (b) mean propellant across five regimes.}
+  \label{fig:ablation}
+\end{figure*}
+
+\subsection{Robustness and Generalization}
+\label{sec:robustness}
+
+Fig.~\ref{fig:sweeps} evaluates OOD sweeps across fault severity (0\%--65\%) and noise scale (0$\times$--3$\times$). Above 40\% thrust loss (Fig.~\ref{fig:sweeps}a--b), classical baselines degrade: at unseen 60\% and 65\% faults, CWH-2Impulse drops to 38.7\% and 27.2\% (10.4\%--14.1\% KOZ), CWH-PD to 42.2\% and 28.5\%, and Glideslope to 63.9\% and 53.5\%. PAS-RL retains 97.2\% at 60\% and 92.9\% at 65\% (+65.7 percentage points over CWH-2Impulse) with 0.0\% KOZ violations throughout.
+
+\begin{figure*}[!b]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fig4_robustness_sweeps.pdf}
+  \caption{OOD stress sweeps ($N=512$ paired trials): (a) success and (b) KOZ violation vs.\ single-axis thrust loss; (c) mean propellant vs.\ noise scale.}
+  \label{fig:sweeps}
+\end{figure*}
+
+For abrupt mid-mission faults, we inject a 50\% single-axis step fault at $t = 300~\mathrm{s}$ (mid-course) and $t = 600~\mathrm{s}$ (pre-braking) across 512 DR trials. At $t = 300~\mathrm{s}$, PAS-RL reaches $97.5 \pm 0.2\%$ success (0.0\% KOZ, 0.91~kg fuel), beating CWH-2Impulse (73.6\% / 10.9\% KOZ), CWH-PD (82.4\% / 1.4\% KOZ), Glideslope (89.5\% / 1.66~kg), and Nominal RTA-RL ($93.0 \pm 0.5\%$). At $t = 600~\mathrm{s}$, Nominal RTA-RL suffers 0.4\% KOZ crashes (93.8\% success), whereas RADE's forgetting factor tracks the fault in time for PAS-RL to hold $97.6 \pm 0.3\%$ success (0.0\% KOZ, 0.90~kg).
+
+On the noise sweep (Fig.~\ref{fig:sweeps}c), PAS-RL keeps 100.0\% success up to 1.0$\times$ noise (1.23~kg vs.\ 2.52~kg for Glideslope) and 99.9\% at 2.0$\times$ noise ($\sigma_v = 0.10~\mathrm{m/s}$). At 3.0$\times$ noise ($\sigma_v = 0.15~\mathrm{m/s}$, $3\sigma_v = 0.45~\mathrm{m/s}$ near the $0.5~\mathrm{m/s}$ capture tolerance), noisy $\Delta\mathbf{v}_1$ spikes breach $\epsilon_{\mathrm{coast}} = 0.16~\mathrm{m/s}$, raising fuel to 3.78~kg and cutting success to 68.2\% via fuel exhaustion. Wrapping PAS-RL with a lightweight causal 6-D linear CWH Kalman filter restores $100.0 \pm 0.0\%$ success (0.0\% KOZ) at both 2.0$\times$ (1.15~kg) and 3.0$\times$ noise (1.27~kg, $-66.4\%$ vs.\ unfiltered PAS-RL).
+
+\subsection{Computational Efficiency}
+\label{sec:efficiency}
+
+Single-step CPU latency (batch 1, 1000 steps) was measured with the pure-NumPy PAS-RL executor (matching PyTorch to $1.5 \times 10^{-8}$). In Table~\ref{tab:runtime}, PAS-RL averages 0.085~ms/step (0.103~ms p95, $>99.9\%$ 1~Hz margin), speeding up CWH-2Impulse by 11.3$\times$, Glideslope by 2.2$\times$, local Convex-MPC by 62.4$\times$, and Linux MPC (57.3~ms) by 677$\times$, while training in 3.93M steps ($\approx 48~\mathrm{s}$/seed, 130$\times$ fewer than scratch PPO).
+
+\begin{table}[!t]
+\centering
+\caption{Onboard CPU Step Latency (Batch = 1, 1000 Steps) and Offline Training Cost.}
+\label{tab:runtime}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Mean (ms) & p95 (ms) & vs.\ MPC & Train Steps \\
+\midrule
+Convex-MPC (Linux ref) & 57.300 & 101.600 & $1.0\times$ & 0 \\
+Convex-MPC (local CPU) & 5.283 & 6.042 & $1.0\times$ & 0 \\
+CWH-2Impulse & 0.956 & 1.075 & $5.5\times$ & 0 \\
+Glideslope & 0.188 & 0.204 & $28.1\times$ & 0 \\
+CWH-PD & 0.114 & 0.125 & $46.3\times$ & 0 \\
+PPO-Scratch (benchmark) & 0.055 & 0.068 & $96.1\times$ & 512M \\
+\midrule
+\textbf{PAS-RL (NumPy onboard)} & \textbf{0.085} & \textbf{0.103} & \textbf{62.4$\times$ / 677$\times$} & \textbf{3.93M} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discussion and Operational Boundaries}
+\label{sec:discussion}
+
+Embedding online authority estimation into both the analytical prior and solver-free barrier decouples safety and macro-guidance from RL, focusing learning on coasting and fuel economy. Two boundaries merit note: (i) a 100\% single-axis lockout along the initial line of sight requires attitude reorientation to redirect redundant thrusters, and (ii) velocity noise above $\sigma_v = 0.10~\mathrm{m/s}$ (Fig.~\ref{fig:sweeps}c) should be pre-filtered by an onboard Kalman filter.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented PAS-RL for autonomous medium-range orbital rendezvous under partial observability, nested KOZ constraints, thruster faults, and $J_2$ perturbations. Combining $K$-step integral-window RLS authority estimation (RADE), an analytical bang-coast-bang CWH prior, a coasting-gated residual PPO actor, and a solver-free DT-BCBF with formal recursive-feasibility and KOZ invariance guarantees, PAS-RL achieves 100.0\% success under DR and zero-shot $J_2$ transfer, 99.7\% under 30\%--60\% faults, 99.2\% under Compound OOD (+34.3 percentage points over CWH-2Impulse), 0.0\% KOZ violations, 32.0\%--51.6\% lower fuel ($p < 10^{-18}$), and 0.085~ms/step CPU latency. Future work will extend PAS-RL to 6-DOF tumbling-target docking with vision-based pose estimation and plume-impingement barriers.
+
+\section*{Data and Code Availability}
+Code and logs: \url{https://github.com/PaoShou-China/aerospacerl-rendezvous}; upstream benchmark: \url{https://github.com/PaoShou-China/aerospace-rl-benchmark}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Donghe.jpg}}]{Donghe Chen} was born in Nanping, China, in 2001. He received the B.E. degree from Beihang University, Beijing, China, in 2023, where he is currently pursuing a graduate degree in the School of Astronautics. His research interests include system identification, deep reinforcement learning, and real-time optimal control. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Yuxuan.png}}]{Yuxuan Gong} was born in Changchun, China, in 2007. He is currently an undergraduate student in the School of Astronautics, Beihang University, Beijing, China. His research interests include deep reinforcement learning, control engineering, and physical AI. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Lynn.jpg}}]{Lin Cheng} received the Ph.D. degree in Automation Science and Electrical Engineering from Beihang University, Beijing, China, in 2017. He is an Associate Professor with the School of Astronautics, Beihang University. His research interests include guidance and control, trajectory optimization, deep reinforcement learning, and real-time AI optimal control. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{Gong.jpg}}]{Shengping Gong} received the B.S. degree in aerospace engineering from the National University of Defense Technology, Changsha, China, in 2004, and the Ph.D. degree in astrodynamics and control from Tsinghua University, Beijing, China, in 2008. He is a Professor with the School of Astronautics, Beihang University. His research interests include spacecraft dynamics and control, trajectory optimization, solar sails, and celestial mechanics. \end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{wudi.png}}]{Di Wu} received the Ph.D. degree from Tsinghua University, Beijing, China, in 2022. He is an Associate Professor with the School of Astronautics, Beihang University. His research interests include low-thrust trajectory optimization and mission design. \end{IEEEbiography}
+
+\end{document}

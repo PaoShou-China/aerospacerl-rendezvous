@@ -1,0 +1,20 @@
+% TEMPLATE: reusable ablation table. Include with \input{tables/ablation_table}
+% and cite it as Table~\ref{tab:ablation}. Replace the placeholder metrics and
+% the XXX mechanism names with measured mean +/- standard deviation.
+\begin{table}[!t]
+\caption{Ablation study. Values are reported as mean $\pm$ standard deviation over $N_{\mathrm{seed}}$ independent seeds; arrows indicate the preferred direction. Each variant uses the protocol of Section~\ref{sec:results}-\ref{sec:setup}.}
+\label{tab:ablation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Variant & \shortstack{Success\\(\%) $\uparrow$} & \shortstack{Error\\(m) $\downarrow$} & \shortstack{Violation\\(m) $\downarrow$} \\
+\midrule
+Full method & XX.X$\pm$X.X & XX.X$\pm$X.X & XX.X$\pm$X.X \\
+w/o XXX (mechanism 1) & XX.X$\pm$X.X & XX.X$\pm$X.X & XX.X$\pm$X.X \\
+w/o XXX (mechanism 2) & XX.X$\pm$X.X & XX.X$\pm$X.X & XX.X$\pm$X.X \\
+w/o XXX (mechanism 3) & XX.X$\pm$X.X & XX.X$\pm$X.X & XX.X$\pm$X.X \\
+\bottomrule
+\end{tabular}
+\end{table}

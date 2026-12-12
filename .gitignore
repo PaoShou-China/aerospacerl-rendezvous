@@ -43,7 +43,7 @@ desktop.ini
 .screenshots/
 
 # Public repo: keep manuscript, prompts/docs, and research management local only
-/manuscript/
+/manuscript/submission/
 /docs/
 /research/
 /PROMPTS.md
