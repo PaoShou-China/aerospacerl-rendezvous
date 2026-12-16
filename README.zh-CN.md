@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/PaoShou-China/aerospace-rl-benchmark"><img src="https://img.shields.io/badge/上游基准-AerospaceRL-00549d?style=flat-square" alt="AerospaceRL"></a>
   <img src="https://img.shields.io/badge/任务-Space--Rendezvous-0ea5e9?style=flat-square" alt="Space-Rendezvous">
-  <img src="https://img.shields.io/badge/目标期刊-IEEE%20TAES-163A5F?style=flat-square" alt="IEEE TAES">
+  <img src="https://img.shields.io/badge/目标期刊-Astrodynamics-163A5F?style=flat-square" alt="Astrodynamics">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/PyTorch-CUDA-ee4c2c?style=flat-square" alt="PyTorch CUDA">
 </p>
@@ -58,8 +58,8 @@ aerospacerl-rendezvous/
 | 仓库 | 研究内容 | 目标刊物 / 定位 |
 |---|---|---|
 | [PaoShou-China/aerospace-rl-benchmark](https://github.com/PaoShou-China/aerospace-rl-benchmark) | 10 任务 GPU 并行航空航天控制统一基准平台 | 基准总平台（ICML） |
-| [PaoShou-China/aerospacerl-rocket-landing](https://github.com/PaoShou-China/aerospacerl-rocket-landing) | 不可观测风切变与三维湍流下的可回收火箭垂直着陆 | IEEE TAES |
-| [PaoShou-China/aerospacerl-missile-intercept](https://github.com/PaoShou-China/aerospacerl-missile-intercept) | 雷达罩误差、寻的头滞后与角速率饱和下的 6-DoF 制导控制一体化 | IEEE TAES |
+| [PaoShou-China/aerospacerl-rocket-landing](https://github.com/PaoShou-China/aerospacerl-rocket-landing) | 不可观测风切变与三维湍流下的可回收火箭垂直着陆 | Astrodynamics |
+| [PaoShou-China/aerospacerl-missile-intercept](https://github.com/PaoShou-China/aerospacerl-missile-intercept) | 雷达罩误差、寻的头滞后与角速率饱和下的 6-DoF 制导控制一体化 | Astrodynamics |
 | [PaoShou-China/aerospacerl-quadplane-vtol](https://github.com/PaoShou-China/aerospacerl-quadplane-vtol) | 强风与气动不确定性下的无模式切换复合翼 VTOL 控制分配 | IEEE TAES |
 | [PaoShou-China/aerospacerl-quadx-track](https://github.com/PaoShou-China/aerospacerl-quadx-track) | 实体遮挡与部分可观测下的无人机信念感知主动目标跟踪 | IEEE TAES |
-| [PaoShou-China/aerospacerl-rendezvous](https://github.com/PaoShou-China/aerospacerl-rendezvous) | 推力器故障与禁入区约束下的自主轨道交会物理自适应安全残差学习 | IEEE TAES |
+| [PaoShou-China/aerospacerl-rendezvous](https://github.com/PaoShou-China/aerospacerl-rendezvous) | 推力器故障与禁入区约束下的自主轨道交会物理自适应安全残差学习 | Astrodynamics |

@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://github.com/PaoShou-China/aerospace-rl-benchmark"><img src="https://img.shields.io/badge/Upstream-AerospaceRL-00549d?style=flat-square" alt="AerospaceRL"></a>
   <img src="https://img.shields.io/badge/Task-Space--Rendezvous-0ea5e9?style=flat-square" alt="Space-Rendezvous">
-  <img src="https://img.shields.io/badge/Target-IEEE%20TAES-163A5F?style=flat-square" alt="IEEE TAES">
+  <img src="https://img.shields.io/badge/Target-Astrodynamics-163A5F?style=flat-square" alt="Astrodynamics">
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/PyTorch-CUDA-ee4c2c?style=flat-square" alt="PyTorch CUDA">
 </p>
@@ -56,8 +56,8 @@ aerospacerl-rendezvous/
 | Repository | Scope | Venue / Status |
 |---|---|---|
 | [PaoShou-China/aerospace-rl-benchmark](https://github.com/PaoShou-China/aerospace-rl-benchmark) | 10-task GPU-parallel aerospace control benchmark suite | Benchmark Suite (ICML) |
-| [PaoShou-China/aerospacerl-rocket-landing](https://github.com/PaoShou-China/aerospacerl-rocket-landing) | Reusable rocket vertical landing under unmeasured wind shear & turbulence | IEEE TAES |
-| [PaoShou-China/aerospacerl-missile-intercept](https://github.com/PaoShou-China/aerospacerl-missile-intercept) | 6-DoF integrated guidance and control with seeker lag & saturation | IEEE TAES |
+| [PaoShou-China/aerospacerl-rocket-landing](https://github.com/PaoShou-China/aerospacerl-rocket-landing) | Reusable rocket vertical landing under unmeasured wind shear & turbulence | Astrodynamics |
+| [PaoShou-China/aerospacerl-missile-intercept](https://github.com/PaoShou-China/aerospacerl-missile-intercept) | 6-DoF integrated guidance and control with seeker lag & saturation | Astrodynamics |
 | [PaoShou-China/aerospacerl-quadplane-vtol](https://github.com/PaoShou-China/aerospacerl-quadplane-vtol) | Mode-switch-free quadplane VTOL residual control allocation | IEEE TAES |
 | [PaoShou-China/aerospacerl-quadx-track](https://github.com/PaoShou-China/aerospacerl-quadx-track) | Belief-aware active target tracking under occlusions | IEEE TAES |
-| [PaoShou-China/aerospacerl-rendezvous](https://github.com/PaoShou-China/aerospacerl-rendezvous) | Physics-adaptive safe residual learning for orbital rendezvous under faults & KOZ | IEEE TAES |
+| [PaoShou-China/aerospacerl-rendezvous](https://github.com/PaoShou-China/aerospacerl-rendezvous) | Physics-adaptive safe residual learning for orbital rendezvous under faults & KOZ | Astrodynamics |

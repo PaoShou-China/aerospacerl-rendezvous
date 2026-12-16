@@ -1,36 +1,37 @@
-\begin{table*}[!t]
-\centering
+\begin{table}[!t]
 \caption{Quantitative Comparison Across Six Rendezvous Regimes (512 Paired Held-Out Episodes on Seed~2026; Entries Report Success Rate~(\%) $\uparrow$ / KOZ Violation~(\%) $\downarrow$ / Mean Propellant~(kg) $\downarrow$; Learned Methods Show Mean $\pm$ SD Across Seeds).}
 \label{tab:main_comparison}
-\footnotesize
-\setlength{\tabcolsep}{6.5pt}
+\fontsize{6.3pt}{7.8pt}\selectfont
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\multicolumn{5}{@{}l}{\textbf{Panel A: Nominal, Standard Domain Randomization, and Zero-Shot Nonlinear $J_2$ Transfer}} \\
+\multicolumn{5}{@{}l}{\textbf{Panel A: Nominal, Standard DR, and Zero-Shot Nonlinear $J_2$ Transfer}} \\
 \midrule
-Method & Nominal & Standard DR & Nonlinear $J_2$ (Zero-Shot) & CPU~(ms) $\downarrow$ \\
+Method & Nominal & Standard DR & Nonlinear $J_2$ & CPU~(ms) $\downarrow$ \\
 \midrule
-CWH-2Impulse~\cite{clohessy1960terminal} & 100.0 / 0.0 / 1.45 & 96.5 / 3.5 / 1.45 & 100.0 / 0.0 / 1.44 & 0.956 \\
-CWH-PD & 100.0 / 0.0 / 1.56 & 100.0 / 0.0 / 1.56 & 100.0 / 0.0 / 1.54 & 0.114 \\
-Glideslope~\cite{hablani2002guidance} & 100.0 / 0.0 / 1.58 & 100.0 / 0.0 / 1.58 & 100.0 / 0.0 / 1.57 & 0.188 \\
-Convex-MPC$^\dagger$~\cite{lu2013autonomous} & 35.0 / 20.0 / 1.78 & 30.0 / 20.0 / 1.83 & 35.0 / 25.0 / 1.96 & 5.28 \\
-PPO-Scratch (3.93M) & 0.0$\pm$0.0 / 0.0 / 1.70 & 0.0$\pm$0.0 / 0.1 / 1.70 & 0.0$\pm$0.0 / 0.0 / 1.71 & 0.055 \\
-Nominal RTA-RL (Fixed CBF) & 100.0$\pm$0.0 / 0.0 / 0.98 & 100.0$\pm$0.0 / 0.0 / 0.98 & 100.0$\pm$0.0 / 0.0 / 0.98 & 0.079 \\
-\textbf{PAS-RL (Proposed)} & \textbf{100.0$\pm$0.0 / 0.0 / 0.98$^\ast$} & \textbf{100.0$\pm$0.0 / 0.0 / 0.98$^\ast$} & \textbf{100.0$\pm$0.0 / 0.0 / 0.98$^\ast$} & \textbf{0.085} \\
+CWH-2Impulse~\cite{clohessy1960terminal} & 100.0/0.0/1.45 & 96.5/3.5/1.45 & 100.0/0.0/1.44 & 0.956 \\
+CWH-PD & 100.0/0.0/1.56 & 100.0/0.0/1.56 & 100.0/0.0/1.54 & 0.114 \\
+Glideslope~\cite{hablani2002guidance} & 100.0/0.0/1.58 & 100.0/0.0/1.58 & 100.0/0.0/1.57 & 0.188 \\
+Convex-MPC$^\dagger$~\cite{lu2013autonomous} & 35.0/20.0/1.78 & 30.0/20.0/1.83 & 35.0/25.0/1.96 & 5.28 \\
+PPO-Scratch & 0.0$\pm$0.0/0.0/1.70 & 0.0$\pm$0.0/0.1/1.70 & 0.0$\pm$0.0/0.0/1.71 & 0.055 \\
+Nominal RTA-RL & 100.0$\pm$0.0/0.0/0.98 & 100.0$\pm$0.0/0.0/0.98 & 100.0$\pm$0.0/0.0/0.98 & 0.079 \\
+\textbf{PAS-RL (Ours)} & \textbf{100.0$\pm$0.0/0.0/0.98$^\ast$} & \textbf{100.0$\pm$0.0/0.0/0.98$^\ast$} & \textbf{100.0$\pm$0.0/0.0/0.98$^\ast$} & \textbf{0.085} \\
 \midrule
 \multicolumn{5}{@{}l}{\textbf{Panel B: Actuator Fault, Navigation Noise, and Compound OOD ($J_2$ + DR + Fault + Noise)}} \\
 \midrule
-Method & Thruster Fault (30--60\%) & Navigation Noise & Compound OOD & Fuel Saving vs.\ 2Imp \\
+Method & Fault (30--60\%) & Nav.\ Noise & Compound OOD & Fuel vs.\ 2Imp \\
 \midrule
-CWH-2Impulse~\cite{clohessy1960terminal} & 71.7 / 11.1 / 1.69 & 100.0 / 0.0 / 1.48 & 64.8 / 18.2 / 1.78 & — \\
-CWH-PD & 81.8 / 4.5 / 1.53 & 100.0 / 0.0 / 1.59 & 79.1 / 3.5 / 1.55 & +12.7\% \\
-Glideslope~\cite{hablani2002guidance} & 86.3 / 0.0 / 1.66 & 100.0 / 0.0 / 2.52 & 85.5 / 0.0 / 2.46 & $-38.3\%$ \\
-Convex-MPC$^\dagger$~\cite{lu2013autonomous} & 15.0 / 25.0 / 1.83 & 45.0 / 15.0 / 2.13 & 25.0 / 20.0 / 2.63 & $-47.8\%$ \\
-PPO-Scratch (3.93M) & 0.0$\pm$0.0 / 0.1 / 1.43 & 0.0$\pm$0.0 / 0.0 / 1.70 & 0.0$\pm$0.0 / 0.1 / 1.41 & — \\
-Nominal RTA-RL (Fixed CBF) & 95.1$\pm$0.4 / 0.4 / 0.95 & 100.0$\pm$0.0 / 0.0 / 1.24 & 95.7$\pm$0.2 / 0.0 / 1.35 & +23.9\% to +43.8\% \\
-\textbf{PAS-RL (Proposed)} & \textbf{99.7$\pm$0.1 / 0.0 / 0.95$^\ast$} & \textbf{100.0$\pm$0.0 / 0.0 / 1.23$^\ast$} & \textbf{99.2$\pm$0.2 / 0.0 / 1.33$^\ast$} & \textbf{+25.1\% to +43.6\%} \\
+CWH-2Impulse~\cite{clohessy1960terminal} & 71.7/11.1/1.69 & 100.0/0.0/1.48 & 64.8/18.2/1.78 & --- \\
+CWH-PD & 81.8/4.5/1.53 & 100.0/0.0/1.59 & 79.1/3.5/1.55 & +12.7\% \\
+Glideslope~\cite{hablani2002guidance} & 86.3/0.0/1.66 & 100.0/0.0/2.52 & 85.5/0.0/2.46 & $-38.3\%$ \\
+Convex-MPC$^\dagger$~\cite{lu2013autonomous} & 15.0/25.0/1.83 & 45.0/15.0/2.13 & 25.0/20.0/2.63 & $-47.8\%$ \\
+PPO-Scratch & 0.0$\pm$0.0/0.1/1.43 & 0.0$\pm$0.0/0.0/1.70 & 0.0$\pm$0.0/0.1/1.41 & --- \\
+Nominal RTA-RL & 95.1$\pm$0.4/0.4/0.95 & 100.0$\pm$0.0/0.0/1.24 & 95.7$\pm$0.2/0.0/1.35 & +23.9--43.8\% \\
+\textbf{PAS-RL (Ours)} & \textbf{99.7$\pm$0.1/0.0/0.95$^\ast$} & \textbf{100.0$\pm$0.0/0.0/1.23$^\ast$} & \textbf{99.2$\pm$0.2/0.0/1.33$^\ast$} & \textbf{+25.1--43.6\%} \\
 \bottomrule
-\multicolumn{5}{@{}l}{\scriptsize $^\dagger$Benchmark default Convex-MPC (single-linearization halfspace, CVXPY/OSQP, 20 episodes/regime; 57.3~ms mean on Linux).} \\
-\multicolumn{5}{@{}l}{\scriptsize $^\ast$Statistically significant fuel reduction vs.\ all classical baselines (paired Wilcoxon signed-rank test, $p < 10^{-18}$).}
 \end{tabular}
-\end{table*}
+\begin{tablenotes}
+\item $^\dagger$Benchmark default Convex-MPC (single-linearization halfspace, CVXPY/OSQP, 20 episodes/regime; 57.3~ms mean on Linux).
+\item $^\ast$Statistically significant fuel reduction vs.\ all classical baselines (paired Wilcoxon signed-rank test, $p < 10^{-18}$).
+\end{tablenotes}
+\end{table}
